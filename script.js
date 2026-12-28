@@ -25,6 +25,7 @@ async function loadContent() {
     document.querySelectorAll('[data-mailto]').forEach((el) => {
       if (content.email) el.href = `mailto:${content.email}?subject=${encodeURIComponent("Kelanore' booking / press / sync inquiry")}`;
     });
+    window.__kelanoreSongs = content.songs || [];
     const songs = document.querySelector('#songs');
     songs.innerHTML = (content.songs || fallbackSongs).map((song) => `
       <a class="song-card" href="${song.url}" target="_blank" rel="noopener">
@@ -142,3 +143,152 @@ if (siteLoader) {
     link.addEventListener('click', () => { showLoader(); hideLoader(750); });
   });
 }
+
+// Kelanore' custom media player: every video link plays here on kelanore.com.
+(function () {
+  const overlay = document.querySelector('#kelanorePlayer');
+  if (!overlay) return;
+  const titleEl = document.querySelector('#playerTitle');
+  const statusEl = document.querySelector('#playerStatus');
+  const toggleBtn = document.querySelector('#playerToggle');
+  const seek = document.querySelector('#playerSeek');
+  const currentEl = document.querySelector('#playerCurrent');
+  const durationEl = document.querySelector('#playerDuration');
+  const volume = document.querySelector('#playerVolume');
+  const playlistEl = document.querySelector('#playerPlaylist');
+  let player = null, apiReady = false, pendingVideo = null, currentIndex = -1, tick = null, lastFocus = null;
+
+  const fallbackPlaylist = [
+    { title: 'Orange Marmalade', url: 'https://www.youtube.com/watch?v=nyR1oQHgu3g' },
+    { title: 'With you', url: 'https://www.youtube.com/watch?v=DoOQ22rIE_8' },
+    { title: 'Know', url: 'https://www.youtube.com/watch?v=RMqDqJA6NXI' },
+    { title: 'Ou La La', url: 'https://www.youtube.com/watch?v=ea0HVuyp8Ac' },
+    { title: "Ain't No More", url: 'https://www.youtube.com/watch?v=2e4uvHJyX7o' }
+  ];
+  function playlist() {
+    const songs = (window.__kelanoreSongs || []).filter(s => /youtube\.com|youtu\.be/.test(s.url || ''));
+    return songs.length ? songs : fallbackPlaylist;
+  }
+  function videoId(url) {
+    try {
+      const u = new URL(url, location.href);
+      if (u.hostname.includes('youtu.be')) return u.pathname.slice(1);
+      return u.searchParams.get('v');
+    } catch { return null; }
+  }
+  function fmt(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+  function setStatus(text, hide) {
+    statusEl.textContent = text;
+    statusEl.classList.toggle('hide', !!hide);
+  }
+  function renderPlaylist() {
+    playlistEl.innerHTML = playlist().map((song, i) =>
+      `<button type="button" data-index="${i}" class="${i === currentIndex ? 'active' : ''}">♪ ${song.title}</button>`).join('');
+    playlistEl.querySelectorAll('button').forEach(btn =>
+      btn.addEventListener('click', () => playIndex(Number(btn.dataset.index))));
+  }
+  function loadApi() {
+    if (apiReady || document.querySelector('script[src*="youtube.com/iframe_api"]')) return;
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  }
+  window.onYouTubeIframeAPIReady = function () {
+    apiReady = true;
+    player = new YT.Player('playerFrame', {
+      width: '100%', height: '100%',
+      playerVars: { autoplay: 1, controls: 0, rel: 0, playsinline: 1, modestbranding: 1 },
+      events: {
+        onReady: e => {
+          e.target.setVolume(Number(volume.value));
+          if (pendingVideo) { e.target.loadVideoById(pendingVideo); pendingVideo = null; }
+        },
+        onStateChange: e => {
+          if (e.data === YT.PlayerState.PLAYING) { toggleBtn.innerHTML = '&#10073;&#10073;'; setStatus('', true); startTick(); }
+          if (e.data === YT.PlayerState.PAUSED) toggleBtn.innerHTML = '&#9654;';
+          if (e.data === YT.PlayerState.BUFFERING) setStatus('♪ Loading your song…');
+          if (e.data === YT.PlayerState.ENDED) playIndex(currentIndex + 1);
+        },
+        onError: () => setStatus('This video could not play here — try another song ♪')
+      }
+    });
+  };
+  function startTick() {
+    clearInterval(tick);
+    tick = setInterval(() => {
+      if (!player || !player.getDuration) return;
+      const d = player.getDuration() || 0, t = player.getCurrentTime() || 0;
+      durationEl.textContent = fmt(d);
+      currentEl.textContent = fmt(t);
+      if (d > 0 && document.activeElement !== seek) seek.value = (t / d) * 100;
+    }, 300);
+  }
+  function playVideo(id, title, index) {
+    currentIndex = index;
+    titleEl.textContent = title || 'Now playing';
+    setStatus('♪ Loading your song…');
+    renderPlaylist();
+    loadApi();
+    if (player && player.loadVideoById) player.loadVideoById(id);
+    else pendingVideo = id;
+  }
+  function playIndex(i) {
+    const list = playlist();
+    const index = ((i % list.length) + list.length) % list.length;
+    const song = list[index];
+    playVideo(videoId(song.url), song.title, index);
+  }
+  function openPlayer(id, title) {
+    lastFocus = document.activeElement;
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    const list = playlist();
+    const index = list.findIndex(s => videoId(s.url) === id);
+    playVideo(id, title || (index >= 0 ? list[index].title : 'Now playing'), index);
+    document.querySelector('#playerClose').focus();
+  }
+  function closePlayer() {
+    if (player && player.pauseVideo) player.pauseVideo();
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+    clearInterval(tick);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  // Intercept every link that points to a YouTube video, anywhere on the site.
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href*="youtube.com/watch"], a[href*="youtu.be/"]');
+    if (!link) return;
+    const id = videoId(link.href);
+    if (!id) return;
+    e.preventDefault();
+    const card = link.closest('.song-card');
+    const heading = card ? card.querySelector('h3') : null;
+    openPlayer(id, heading ? heading.textContent : null);
+  });
+  toggleBtn.addEventListener('click', () => {
+    if (!player || !player.getPlayerState) return;
+    if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo();
+    else player.playVideo();
+  });
+  document.querySelector('#playerNext').addEventListener('click', () => playIndex(currentIndex + 1));
+  document.querySelector('#playerPrev').addEventListener('click', () => playIndex(currentIndex - 1));
+  document.querySelector('#playerClose').addEventListener('click', closePlayer);
+  overlay.addEventListener('click', e => { if (e.target === overlay) closePlayer(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !overlay.hidden) closePlayer(); });
+  seek.addEventListener('input', () => {
+    if (!player || !player.getDuration) return;
+    const d = player.getDuration() || 0;
+    if (d > 0) { player.seekTo((Number(seek.value) / 100) * d, true); currentEl.textContent = fmt((Number(seek.value) / 100) * d); }
+  });
+  volume.addEventListener('input', () => { if (player && player.setVolume) player.setVolume(Number(volume.value)); });
+  document.querySelector('#playerFull').addEventListener('click', () => {
+    const shell = overlay.querySelector('.player-shell');
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (shell.requestFullscreen) shell.requestFullscreen();
+  });
+  renderPlaylist();
+})();

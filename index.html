@@ -149,6 +149,36 @@
     </section>
   </main>
   <footer><span data-field="artistName">Kelanore'</span><span>© <span id="year"></span> Kelanore'. All rights reserved.</span></footer>
+
+  <div id="kelanorePlayer" class="player-overlay" hidden role="dialog" aria-modal="true" aria-label="Kelanore' media player">
+    <div class="player-shell">
+      <div class="player-head">
+        <div><p class="player-brand">Kelanore'</p><h3 id="playerTitle">Now playing</h3></div>
+        <button id="playerClose" class="player-close" type="button" aria-label="Close player">&times;</button>
+      </div>
+      <div class="player-stage">
+        <div id="playerFrame"></div>
+        <span class="player-note n1" aria-hidden="true">&#9834;</span>
+        <span class="player-note n2" aria-hidden="true">&#9835;</span>
+        <span class="player-note n3" aria-hidden="true">&#9836;</span>
+        <p id="playerStatus" class="player-status">&#9835; Loading your song&hellip;</p>
+      </div>
+      <div class="player-progress">
+        <span id="playerCurrent">0:00</span>
+        <input id="playerSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek">
+        <span id="playerDuration">0:00</span>
+      </div>
+      <div class="player-controls">
+        <button id="playerPrev" type="button" aria-label="Previous song">&#9198;</button>
+        <button id="playerToggle" class="player-play" type="button" aria-label="Play or pause">&#9654;</button>
+        <button id="playerNext" type="button" aria-label="Next song">&#9197;</button>
+        <label class="player-volume">&#128266;<input id="playerVolume" type="range" min="0" max="100" value="85" aria-label="Volume"></label>
+        <button id="playerFull" type="button" aria-label="Fullscreen">&#9974;</button>
+      </div>
+      <div id="playerPlaylist" class="player-playlist" aria-label="Kelanore' singles playlist"></div>
+      <p class="player-foot">Playing right here on kelanore.com &middot; Smooth R&amp;B &mdash; intimate, sensual, and soul-deep.</p>
+    </div>
+  </div>
   <script src="/script.js"></script>
 </body>
 </html>
