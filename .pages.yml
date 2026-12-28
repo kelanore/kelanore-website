@@ -1,0 +1,49 @@
+media:
+  input: assets
+  output: /assets
+
+content:
+  - name: website
+    label: Kelanore' Website
+    type: file
+    path: content.json
+    fields:
+      - { name: artistName, label: Artist name, type: string, required: true }
+      - { name: pronunciation, label: Pronunciation, type: string }
+      - { name: tagline, label: Tagline, type: string }
+      - { name: heroKicker, label: Top announcement, type: string }
+      - { name: heroTitle, label: Featured song title, type: string }
+      - { name: heroText, label: Featured song description, type: text }
+      - { name: heroImage, label: Main homepage photo, type: image }
+      - { name: listenUrl, label: Featured song streaming link, type: string }
+      - { name: soundcloudUrl, label: SoundCloud link, type: string }
+      - { name: instagramUrl, label: Instagram link, type: string }
+      - { name: youtubeUrl, label: YouTube link, type: string }
+      - { name: email, label: Public contact email, type: string }
+      - { name: aboutTitle, label: About headline, type: string }
+      - { name: aboutText, label: About bio, type: text }
+      - { name: aboutImage, label: About photo, type: image }
+      - { name: pressImage, label: Press photo, type: image }
+      - { name: bookingText, label: Booking/contact text, type: text }
+      - name: songs
+        label: Songs
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Song title, type: string, required: true }
+          - { name: note, label: Short description, type: string }
+          - { name: url, label: Streaming link, type: string }
+          - { name: image, label: Song photo, type: image }
+      - name: gallery
+        label: Gallery photos
+        type: image
+        list: true
+      - name: shows
+        label: Shows
+        type: object
+        list: true
+        fields:
+          - { name: date, label: Date, type: string }
+          - { name: city, label: City, type: string }
+          - { name: venue, label: Venue, type: string }
+          - { name: url, label: Ticket link, type: string }
