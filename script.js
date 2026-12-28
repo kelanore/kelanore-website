@@ -55,3 +55,56 @@ if (brand) {
   brand.addEventListener('click',e=>{if(movedBrand){e.preventDefault();movedBrand=false}});
   brand.addEventListener('dblclick',e=>{e.preventDefault();brand.style.transform=''});
 }
+
+// Orange Marmalade announcement: drag with the mouse on desktop,
+// float up and down as the page scrolls. Buttons still click normally.
+const orangeCard = document.querySelector('#orangeMarmaladeCard');
+if (orangeCard) {
+  const desktop = window.matchMedia('(min-width: 901px) and (pointer: fine)');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let dragX = 0, dragY = 0, floatY = 0, floatR = -0.6;
+  let dragging = false, startX = 0, startY = 0, baseX = 0, baseY = 0, movedCard = false;
+  function renderOrange() {
+    orangeCard.style.transform = `translate(${dragX}px, ${dragY + floatY}px) rotate(${floatR}deg)`;
+  }
+  function floatOnScroll() {
+    if (reduced.matches) { floatY = 0; floatR = -0.6; renderOrange(); return; }
+    const y = window.scrollY || 0;
+    const targetY = Math.sin(y / 140) * 13;
+    const targetR = -0.6 + Math.sin(y / 230) * 1.4;
+    floatY += (targetY - floatY) * 0.12;
+    floatR += (targetR - floatR) * 0.12;
+    renderOrange();
+    if (Math.abs(targetY - floatY) > 0.05) requestAnimationFrame(floatOnScroll);
+  }
+  window.addEventListener('scroll', () => requestAnimationFrame(floatOnScroll), { passive: true });
+  orangeCard.addEventListener('pointerdown', e => {
+    if (!desktop.matches || e.target.closest('a,button')) return;
+    dragging = true; movedCard = false;
+    startX = e.clientX; startY = e.clientY; baseX = dragX; baseY = dragY;
+    orangeCard.setPointerCapture(e.pointerId);
+  });
+  window.addEventListener('pointermove', e => {
+    // The orange itself drifts a little with the mouse on desktop.
+    if (desktop.matches && !dragging) {
+      const r = orangeCard.getBoundingClientRect();
+      const nx = (e.clientX - (r.left + r.width / 2)) / Math.max(r.width, 1);
+      const ny = (e.clientY - (r.top + r.height / 2)) / Math.max(r.height, 1);
+      if (Math.abs(nx) < 1.6 && Math.abs(ny) < 1.6) {
+        orangeCard.style.setProperty('--ox', `${nx * 10}px`);
+        orangeCard.style.setProperty('--oy', `${ny * 8}px`);
+      }
+    }
+    if (!dragging) return;
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (Math.hypot(dx, dy) > 5) movedCard = true;
+    if (movedCard) { dragX = baseX + dx; dragY = baseY + dy; renderOrange(); }
+  });
+  window.addEventListener('pointerup', () => { dragging = false; });
+  orangeCard.addEventListener('click', e => { if (movedCard) { e.preventDefault(); movedCard = false; } });
+  orangeCard.addEventListener('dblclick', e => {
+    if (e.target.closest('a,button')) return;
+    dragX = 0; dragY = 0; renderOrange();
+  });
+  renderOrange();
+}

@@ -60,3 +60,21 @@ h2{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:800;color:#17100a}
 .hero-copy h1{font-family:Italiana,"Cinzel",Didot,Georgia,serif;font-weight:400;letter-spacing:.075em;text-transform:uppercase;color:#050505;text-shadow:2px 2px 0 rgba(198,138,61,.18)}
 h2{font-family:Italiana,"Cinzel",Georgia,serif;letter-spacing:.035em}
 @media(max-width:900px){.brand{font-size:2.2rem}.hero-copy h1{letter-spacing:.045em}}
+
+/* Orange Marmalade announcement: Kela's own cover-art orange (transparent PNG),
+   draggable on desktop, floating as the page scrolls. No white card. */
+.single-card{position:relative;isolation:isolate;background:transparent;border:none;box-shadow:none;
+  padding:clamp(2.2rem,4.5vw,3.4rem) clamp(1.6rem,4vw,3rem) clamp(3rem,5vw,4rem);
+  cursor:grab;user-select:none;touch-action:pan-y;will-change:transform}
+.single-card:active{cursor:grabbing}
+.single-card::before{content:"";position:absolute;inset:-6% -4%;z-index:-1;pointer-events:none;
+  background:url("/assets/orange-marmalade-orange.png") center 58%/118% 148% no-repeat;
+  filter:drop-shadow(16px 20px 0 rgba(143,59,8,.20)) drop-shadow(0 26px 34px rgba(73,35,5,.28));
+  transform:translate(var(--ox,0px),var(--oy,0px)) scale(1.04);transition:transform .35s ease-out}
+.single-card .single-label{color:#5c2603;text-shadow:0 1px 0 rgba(255,214,150,.65)}
+.single-card h2{color:#571f02;text-shadow:0 2px 0 rgba(255,205,120,.55)}
+.single-card p[data-field="heroText"]{color:#4a1e04;font-weight:800;text-shadow:0 1px 0 rgba(255,214,150,.6)}
+.single-card .button.primary{background:#2b1608;border-color:#2b1608;color:#fff3df}
+.single-card .button.ghost{background:rgba(255,243,223,.55);border-color:#571f02;color:#571f02;backdrop-filter:blur(3px)}
+.single-card a{cursor:pointer}
+@media(max-width:900px){.single-card{cursor:default;padding:2rem 1.4rem 3.2rem}.single-card::before{background-size:132% 150%}}
