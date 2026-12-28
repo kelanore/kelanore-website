@@ -599,3 +599,8 @@ document.addEventListener('click', e => {
   renderSelector();
   ensureApi();
 })();
+
+// Tap the big name on touch devices to open the doors to Mom's quote.
+document.querySelector('.hero-doors')?.addEventListener('click', e => {
+  if (window.matchMedia('(hover: none)').matches) e.currentTarget.classList.toggle('open');
+});

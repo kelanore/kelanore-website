@@ -431,3 +431,35 @@ main,section,header,footer{background:transparent}
   82%{opacity:.9;transform:translateY(calc(var(--slide,120px)*.86)) scale(1.02,.98) rotate(var(--rot))}
   100%{opacity:0;transform:translateY(var(--slide,120px)) scale(.98,1.06) rotate(var(--rot))}}
 @media(prefers-reduced-motion:reduce){.jam-photo{animation-duration:.9s}}
+
+/* Black KELANORE' opens like double doors on hover, revealing Mom's quote */
+.hero-doors{position:relative;display:inline-block;perspective:1100px;cursor:pointer}
+.hero-doors h1{margin:.2rem 0 1rem}
+.hero-quote{position:absolute;inset:0;z-index:1;display:grid;place-content:center;text-align:center;margin:0;
+  opacity:0;transform:scale(.92);transition:opacity .7s ease .25s,transform .7s ease .25s;pointer-events:none}
+.hero-quote span{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;
+  font-size:clamp(1.5rem,3.4vw,2.7rem);line-height:1.15;color:#571f02;max-width:9em}
+.hero-quote small{margin-top:.45rem;font-family:Archivo,Helvetica,Arial,sans-serif;font-size:.72rem;
+  font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#8a5a33}
+.hero-doors .door{position:absolute;left:0;top:.2rem;z-index:2;white-space:nowrap;pointer-events:none;
+  font-family:Italiana,"Cinzel",Didot,Georgia,serif;font-weight:400;letter-spacing:.075em;text-transform:uppercase;
+  font-size:clamp(4.5rem,11vw,10rem);line-height:.92;color:#050505;
+  text-shadow:2px 2px 0 rgba(198,138,61,.18);
+  transition:transform 1.15s cubic-bezier(.3,.7,.25,1),opacity .9s ease;will-change:transform}
+.hero-doors .door-left{clip-path:inset(-8% 50% -18% 0);transform-origin:left center}
+.hero-doors .door-right{clip-path:inset(-8% 0 -18% 50%);transform-origin:right center}
+.hero-doors h1{color:transparent!important;text-shadow:none}
+.hero-doors h1::before,.hero-doors h1::after{transition:opacity .6s ease}
+@media(hover:hover) and (pointer:fine){
+  .hero-doors:hover .door-left{transform:translateX(-16%) rotateY(58deg)}
+  .hero-doors:hover .door-right{transform:translateX(16%) rotateY(-58deg)}
+  .hero-doors:hover .hero-quote{opacity:1;transform:scale(1)}
+  .hero-doors:hover h1::before,.hero-doors:hover h1::after{opacity:0}
+}
+.hero-doors.open .door-left{transform:translateX(-16%) rotateY(58deg)}
+.hero-doors.open .door-right{transform:translateX(16%) rotateY(-58deg)}
+.hero-doors.open .hero-quote{opacity:1;transform:scale(1)}
+.hero-doors.open h1::before,.hero-doors.open h1::after{opacity:0}
+@media(max-width:900px){.hero-doors .door{letter-spacing:.045em}}
+@media(max-width:560px){.hero-doors .door{font-size:4.4rem}}
+@media(prefers-reduced-motion:reduce){.hero-doors .door,.hero-quote{transition-duration:.25s}}
