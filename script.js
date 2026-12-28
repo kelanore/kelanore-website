@@ -308,20 +308,20 @@ document.addEventListener('click', e => {
   const layer = document.createElement('div');
   layer.className = 'jam-layer';
   const vw = window.innerWidth, vh = window.innerHeight;
-  let html = '';
-  for (let i = 0; i < 30; i++) {
-    const nearClick = i < 7;
+  let html = '<svg width="0" height="0" style="position:absolute"><defs><filter id="jamOrganic" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.055" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="34"/></filter></defs></svg>';
+  for (let i = 0; i < 16; i++) {
+    const nearClick = i < 5;
     const x = nearClick ? e.clientX + (Math.random() - .5) * vw * .55 : Math.random() * vw;
     const y = nearClick ? e.clientY + (Math.random() - .5) * vh * .55 : Math.random() * vh;
-    const size = nearClick ? 120 + Math.random() * 190 : 55 + Math.random() * 165;
+    const size = nearClick ? 150 + Math.random() * 210 : 80 + Math.random() * 190;
     const r1 = 38 + Math.random() * 30, r2 = 100 - r1, r3 = 40 + Math.random() * 28, r4 = 100 - r3;
-    html += `<span class="jam-splat" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${size.toFixed(0)}px;height:${(size * (.72 + Math.random() * .4)).toFixed(0)}px;--rot:${(Math.random() * 360).toFixed(0)}deg;border-radius:${r1}% ${r2}% ${r3}% ${r4}%/${r4}% ${r3}% ${r2}% ${r1}%;animation-delay:${(Math.random() * .28).toFixed(2)}s"></span>`;
+    html += `<span class="jam-splat" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${size.toFixed(0)}px;height:${(size * (.72 + Math.random() * .4)).toFixed(0)}px;--rot:${(Math.random() * 360).toFixed(0)}deg;border-radius:${r1}% ${r2}% ${r3}% ${r4}%/${r4}% ${r3}% ${r2}% ${r1}%;animation-delay:${(Math.random() * .22).toFixed(2)}s;--slide:${(70 + Math.random() * 130).toFixed(0)}px"></span>`;
     if (i % 2 === 0) html += `<span class="jam-drip" style="left:${(x + size * .35).toFixed(0)}px;top:${(y + size * .55).toFixed(0)}px;height:${(70 + Math.random() * 150).toFixed(0)}px;animation-delay:${(.15 + Math.random() * .3).toFixed(2)}s"></span>`;
     if (i % 3 === 0) html += `<span class="jam-peel" style="left:${(Math.random() * vw).toFixed(0)}px;top:${(Math.random() * vh).toFixed(0)}px;--rot:${(Math.random() * 360).toFixed(0)}deg;animation-delay:${(Math.random() * .3).toFixed(2)}s"></span>`;
   }
   layer.innerHTML = html;
   document.body.appendChild(layer);
-  setTimeout(() => layer.remove(), 2900);
+  setTimeout(() => layer.remove(), 3500);
 }, true);
 
 // Press kit record player: covers float in as records, needle drops, song plays.

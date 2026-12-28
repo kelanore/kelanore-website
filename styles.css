@@ -281,3 +281,37 @@ h2{font-family:Italiana,"Cinzel",Georgia,serif;letter-spacing:.035em}
   70%{opacity:.9;transform:scaleY(1) translateY(12px)}
   100%{opacity:0;transform:scaleY(1.08) translateY(38px)}}
 @media(prefers-reduced-motion:reduce){.jam-splat,.jam-drip,.jam-peel{animation-duration:.8s}}
+
+/* Realistic marmalade jam: translucent, glossy, organic edges, sliding down */
+.jam-splat{
+  background:
+    radial-gradient(ellipse 46% 30% at 34% 26%,rgba(255,246,220,.95) 0 12%,rgba(255,214,150,.55) 30%,transparent 58%),
+    radial-gradient(ellipse 70% 62% at 58% 60%,rgba(255,166,66,.92) 0 26%,rgba(249,115,22,.94) 55%,rgba(217,84,10,.96) 82%,rgba(180,64,8,.98) 100%);
+  filter:url(#jamOrganic) drop-shadow(0 14px 16px rgba(160,60,8,.38));
+  mix-blend-mode:multiply;
+  animation:jamSlide 3.1s cubic-bezier(.22,.61,.36,1) forwards}
+.jam-splat::before,.jam-splat::after{
+  background:radial-gradient(ellipse at 36% 30%,rgba(255,230,190,.9),rgba(251,146,60,.95) 45%,rgba(217,84,10,.97));
+  mix-blend-mode:multiply}
+.jam-drip{width:16px;mix-blend-mode:multiply;filter:url(#jamOrganic) drop-shadow(0 8px 10px rgba(160,60,8,.35));
+  background:linear-gradient(90deg,rgba(255,214,150,.85),rgba(249,115,22,.96) 38%,rgba(217,84,10,.98) 72%,rgba(255,190,110,.8));
+  animation:jamDripSlide 3.1s cubic-bezier(.3,.5,.4,1) forwards}
+.jam-drip::after{content:"";position:absolute;left:50%;bottom:-13px;width:26px;height:26px;transform:translateX(-50%);
+  border-radius:52% 48% 55% 45%/58% 58% 42% 42%;
+  background:radial-gradient(ellipse at 36% 28%,rgba(255,240,210,.95),rgba(251,146,60,.96) 48%,rgba(217,84,10,.98))}
+.jam-peel{mix-blend-mode:multiply;filter:drop-shadow(0 10px 12px rgba(160,60,8,.35));
+  animation:jamSlide 3.1s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes jamSlide{
+  0%{opacity:0;transform:scale(.22) rotate(var(--rot))}
+  12%{opacity:.96;transform:scale(1.14,.9) rotate(var(--rot))}
+  24%{transform:scale(.96,1.06) translateY(4px) rotate(var(--rot))}
+  40%{transform:scale(1.02,1) translateY(calc(var(--slide,80px)*.28)) skewX(-1.2deg) rotate(var(--rot))}
+  68%{opacity:.94;transform:scale(.99,1.04) translateY(calc(var(--slide,80px)*.68)) skewX(1deg) rotate(var(--rot))}
+  100%{opacity:0;transform:scale(.98,1.07) translateY(var(--slide,80px)) rotate(var(--rot))}}
+@keyframes jamDripSlide{
+  0%{opacity:0;transform:scaleY(.1);transform-origin:top}
+  18%{opacity:.96}
+  55%{transform:scaleY(.72) translateY(16px)}
+  82%{opacity:.92;transform:scaleY(1) translateY(42px)}
+  100%{opacity:0;transform:scaleY(1.06) translateY(72px)}}
+@media(prefers-reduced-motion:reduce){.jam-splat,.jam-drip,.jam-peel{animation-duration:.9s}}
