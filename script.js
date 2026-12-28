@@ -292,3 +292,28 @@ if (siteLoader) {
   });
   renderPlaylist();
 })();
+
+// Slow orange jelly/splatter on any button that mentions Orange Marmalade.
+document.addEventListener('click', e => {
+  const el = e.target.closest('a, button');
+  if (!el) return;
+  const cardTitle = el.closest('.song-card')?.querySelector('h3')?.textContent || '';
+  const label = `${el.textContent || ''} ${cardTitle}`;
+  if (!/orange marmalade/i.test(label)) return;
+  el.classList.remove('jelly-clicked');
+  void el.offsetWidth;
+  el.classList.add('jelly-clicked');
+  setTimeout(() => el.classList.remove('jelly-clicked'), 1200);
+  const splat = document.createElement('div');
+  splat.className = 'jelly-splatter';
+  splat.style.left = `${e.clientX}px`;
+  splat.style.top = `${e.clientY}px`;
+  splat.innerHTML = '<span class="jelly-blob"></span>' + Array.from({ length: 12 }, (_, i) => {
+    const angle = (i / 12) * Math.PI * 2 + Math.random() * 0.5;
+    const dist = 70 + Math.random() * 95;
+    const dx = Math.cos(angle) * dist, dy = Math.sin(angle) * dist + 26;
+    return `<span class="jelly-drop" style="--dx:${dx.toFixed(0)}px;--dy:${dy.toFixed(0)}px;--rot:${(Math.random() * 260 - 130).toFixed(0)}deg"></span>`;
+  }).join('');
+  document.body.appendChild(splat);
+  setTimeout(() => splat.remove(), 1450);
+}, true);
