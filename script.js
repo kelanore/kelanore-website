@@ -302,6 +302,16 @@ document.addEventListener('click', e => {
   const cardTitle = el.closest('.song-card')?.querySelector('h3')?.textContent || '';
   const label = `${el.textContent || ''} ${cardTitle}`;
   if (!/orange marmalade/i.test(label)) return;
+  if (el.tagName === 'A' && /distrokid\.com/.test(el.href) && !el.dataset.jamDelaying) {
+    e.preventDefault();
+    el.dataset.jamDelaying = '1';
+    const url = el.href;
+    setTimeout(() => {
+      delete el.dataset.jamDelaying;
+      const win = window.open(url, '_blank', 'noopener');
+      if (!win) window.location.href = url;
+    }, 2600);
+  }
   el.classList.remove('jelly-clicked');
   void el.offsetWidth;
   el.classList.add('jelly-clicked');
@@ -322,7 +332,7 @@ document.addEventListener('click', e => {
   }
   layer.innerHTML = html;
   document.body.appendChild(layer);
-  setTimeout(() => layer.remove(), 3900);
+  setTimeout(() => layer.remove(), 4400);
 }, true);
 
 // Press kit record player: covers float in as records, needle drops, song plays.

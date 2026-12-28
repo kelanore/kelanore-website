@@ -319,7 +319,7 @@ h2{font-family:Italiana,"Cinzel",Georgia,serif;letter-spacing:.035em}
 /* Photographic marmalade jam splats sliding down the page */
 .jam-photo{position:absolute;opacity:0;pointer-events:none;will-change:transform,opacity;
   filter:drop-shadow(0 16px 18px rgba(120,45,5,.35));
-  animation:jamPhotoSlide 3.4s cubic-bezier(.22,.61,.36,1) forwards}
+  animation:jamPhotoSlide 4s cubic-bezier(.22,.61,.36,1) forwards}
 @keyframes jamPhotoSlide{
   0%{opacity:0;transform:translateY(-14px) scale(.72) rotate(var(--rot))}
   14%{opacity:.97;transform:translateY(0) scale(1.04,.96) rotate(var(--rot))}
