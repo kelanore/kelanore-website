@@ -114,3 +114,31 @@ if (orangeCard) {
   });
   renderOrange();
 }
+
+// Purple music-note loading bar: shows while the page/sections load on slow WiFi.
+const siteLoader = document.querySelector('#siteLoader');
+let loaderTimer = null;
+function showLoader() {
+  if (!siteLoader) return;
+  clearTimeout(loaderTimer);
+  siteLoader.classList.remove('done');
+  siteLoader.style.display = '';
+}
+function hideLoader(delay = 350) {
+  if (!siteLoader) return;
+  clearTimeout(loaderTimer);
+  loaderTimer = setTimeout(() => {
+    siteLoader.classList.add('done');
+    setTimeout(() => { siteLoader.style.display = 'none'; }, 550);
+  }, delay);
+}
+if (siteLoader) {
+  // Hide once everything (images included) has loaded; never trap the visitor.
+  if (document.readyState === 'complete') hideLoader();
+  else window.addEventListener('load', () => hideLoader());
+  setTimeout(() => hideLoader(0), 8000);
+  // Brief notes while a tab section scrolls into view.
+  document.querySelectorAll('nav a[href^="#"], .brand[href^="#"]').forEach(link => {
+    link.addEventListener('click', () => { showLoader(); hideLoader(750); });
+  });
+}
