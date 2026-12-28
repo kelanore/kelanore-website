@@ -366,3 +366,10 @@ h2{font-family:Italiana,"Cinzel",Georgia,serif;letter-spacing:.035em}
 
 /* Record visibly reverses when rewinding / going to previous song */
 .record.reversing{animation:recordSpin .85s linear infinite reverse}
+
+/* Scratch the record: hold and turn to rewind / fast-forward */
+.platter{cursor:grab;touch-action:none}
+.platter:active{cursor:grabbing}
+.record.scratching{animation:none!important}
+.press-scratch-hint{margin:.7rem 0 0;text-align:center;font-family:Archivo,Helvetica,Arial,sans-serif;
+  font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a5a33}

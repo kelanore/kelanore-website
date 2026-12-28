@@ -536,6 +536,61 @@ document.addEventListener('click', e => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle.click(); }
     });
   }
+
+  // Scratch: hold and turn the record left to rewind, right to fast-forward.
+  const platter = root.querySelector('.platter');
+  if (platter) {
+    let scratching = false, startAngle = 0, totalDelta = 0, lastAngle = 0, startTime = 0, wasPlaying = false, lastSeek = 0;
+    const angleOf = e => {
+      const r = platter.getBoundingClientRect();
+      return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+    };
+    platter.addEventListener('pointerdown', e => {
+      ensureApi();
+      scratching = true;
+      totalDelta = 0;
+      lastAngle = startAngle = angleOf(e);
+      startTime = player && player.getCurrentTime ? player.getCurrentTime() : 0;
+      wasPlaying = !!(player && player.getPlayerState && player.getPlayerState() === YT.PlayerState.PLAYING);
+      if (player && player.pauseVideo) player.pauseVideo();
+      record.classList.add('scratching');
+      record.classList.remove('spinning', 'reversing');
+      platter.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    platter.addEventListener('pointermove', e => {
+      if (!scratching) return;
+      const a = angleOf(e);
+      let delta = a - lastAngle;
+      if (delta > 180) delta -= 360;
+      if (delta < -180) delta += 360;
+      lastAngle = a;
+      totalDelta += delta;
+      record.style.transform = `rotate(${totalDelta}deg)`;
+      // One full turn = 24 seconds of song.
+      const target = Math.max(0, startTime + (totalDelta / 360) * 24);
+      const now = Date.now();
+      if (player && player.seekTo && now - lastSeek > 140) {
+        lastSeek = now;
+        const d = player.getDuration ? player.getDuration() : 0;
+        player.seekTo(d ? Math.min(target, Math.max(0, d - 1)) : target, true);
+        timeEl.textContent = `${fmt(target)} / ${fmt(d)}`;
+      }
+    });
+    const endScratch = () => {
+      if (!scratching) return;
+      scratching = false;
+      record.classList.remove('scratching');
+      record.style.transform = '';
+      if (wasPlaying && player && player.playVideo) {
+        tonearm.classList.add('dropped');
+        record.classList.add('spinning');
+        player.playVideo();
+      }
+    };
+    platter.addEventListener('pointerup', endScratch);
+    platter.addEventListener('pointercancel', endScratch);
+  }
   renderSelector();
   ensureApi();
 })();
