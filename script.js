@@ -159,11 +159,11 @@ if (siteLoader) {
   let player = null, apiReady = false, pendingVideo = null, currentIndex = -1, tick = null, lastFocus = null;
 
   const fallbackPlaylist = [
-    { title: 'Orange Marmalade', url: 'https://www.youtube.com/watch?v=nyR1oQHgu3g' },
-    { title: 'With you', url: 'https://www.youtube.com/watch?v=DoOQ22rIE_8' },
-    { title: 'Know', url: 'https://www.youtube.com/watch?v=RMqDqJA6NXI' },
-    { title: 'Ou La La', url: 'https://www.youtube.com/watch?v=ea0HVuyp8Ac' },
-    { title: "Ain't No More", url: 'https://www.youtube.com/watch?v=nU21PQDVCF8' }
+    { title: 'Orange Marmalade', image: '/assets/cover-orange-marmalade.jpg', url: 'https://www.youtube.com/watch?v=nyR1oQHgu3g' },
+    { title: 'With you', image: '/assets/cover-with-you-v2.jpg', url: 'https://www.youtube.com/watch?v=DoOQ22rIE_8' },
+    { title: 'Know', image: '/assets/cover-know.jpg', url: 'https://www.youtube.com/watch?v=RMqDqJA6NXI' },
+    { title: 'Ou La La', image: '/assets/cover-ou-la-la.jpg', url: 'https://www.youtube.com/watch?v=ea0HVuyp8Ac' },
+    { title: "Ain't No More", image: '/assets/cover-aint-no-more.jpg', url: 'https://www.youtube.com/watch?v=nU21PQDVCF8' }
   ];
   function playlist() {
     const songs = (window.__kelanoreSongs || []).filter(s => /youtube\.com|youtu\.be/.test(s.url || ''));
@@ -186,8 +186,9 @@ if (siteLoader) {
     statusEl.classList.toggle('hide', !!hide);
   }
   function renderPlaylist() {
+    const durations = ['3:41','3:51','2:54','3:13','3:31'];
     playlistEl.innerHTML = playlist().map((song, i) =>
-      `<button type="button" data-index="${i}" class="${i === currentIndex ? 'active' : ''}">♪ ${song.title}</button>`).join('');
+      `<button type="button" data-index="${i}" class="${i === currentIndex ? 'active' : ''}"><img src="${song.image || ''}" alt=""><span class="pl-title">${song.title}</span><span class="pl-time">${durations[i] || ''}</span></button>`).join('');
     playlistEl.querySelectorAll('button').forEach(btn =>
       btn.addEventListener('click', () => playIndex(Number(btn.dataset.index))));
   }

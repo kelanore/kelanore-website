@@ -373,3 +373,33 @@ h2{font-family:Italiana,"Cinzel",Georgia,serif;letter-spacing:.035em}
 .record.scratching{animation:none!important}
 .press-scratch-hint{margin:.7rem 0 0;text-align:center;font-family:Archivo,Helvetica,Arial,sans-serif;
   font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8a5a33}
+
+/* Media player: clean professional layout, editorial sans, no decorative gradients */
+.player-shell{width:min(760px,100%);border-radius:20px;padding:26px 28px 22px;
+  border:1px solid rgba(255,255,255,.22);font-family:Archivo,Helvetica,Arial,sans-serif}
+.player-brand{font-size:.68rem;font-weight:700;letter-spacing:.32em;color:rgba(255,247,237,.72)}
+.player-head h3{font-family:Archivo,Helvetica,Arial,sans-serif;font-size:clamp(1.7rem,4vw,2.4rem);
+  font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:.35rem 0 1.1rem;color:#fff}
+.player-close{width:38px;height:38px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  color:#fff;font-size:1.25rem;backdrop-filter:blur(8px)}
+.player-stage{border:1px solid rgba(255,255,255,.2);border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.player-note{display:none}
+.player-status{background:rgba(12,8,10,.78);letter-spacing:.18em;font-size:.68rem}
+.player-progress{margin-top:18px;font-size:.78rem;font-weight:600;color:rgba(255,247,237,.85);letter-spacing:.06em}
+.player-progress input,.player-volume input{accent-color:#fff}
+.player-controls{gap:18px;margin-top:10px}
+.player-controls button{width:44px;height:44px;background:transparent;border:0;color:#fff;font-size:1.05rem}
+.player-controls .player-play{width:58px;height:58px;background:#fff;color:#14100e;font-size:1.15rem;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.player-volume{color:rgba(255,247,237,.85);font-size:.85rem}
+.player-playlist{display:grid;gap:0;margin-top:20px;border-top:1px solid rgba(255,255,255,.18)}
+.player-playlist button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  padding:10px 8px;border:0;border-bottom:1px solid rgba(255,255,255,.12);border-radius:0;
+  background:transparent;color:rgba(255,247,237,.88);font-family:Archivo,Helvetica,Arial,sans-serif;
+  font-size:.95rem;font-weight:600;letter-spacing:.01em}
+.player-playlist button img{width:42px;height:42px;border-radius:6px;object-fit:cover;flex:0 0 auto}
+.player-playlist button .pl-title{flex:1}
+.player-playlist button .pl-time{font-size:.8rem;font-weight:500;color:rgba(255,247,237,.6);letter-spacing:.06em}
+.player-playlist button:hover{background:rgba(255,255,255,.07)}
+.player-playlist button.active{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 3px 0 0 #fff}
+.player-foot{margin-top:16px;font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,247,237,.55)}
+@media(max-width:640px){.player-shell{padding:20px 18px 16px;border-radius:16px}}
