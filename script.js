@@ -387,7 +387,7 @@ document.addEventListener('click', e => {
             onStateChange: e => {
               if (e.data === YT.PlayerState.PLAYING) { toggle.innerHTML = '&#10073;&#10073;'; record.classList.add('spinning'); tonearm.classList.add('dropped'); startTick(); }
               if (e.data === YT.PlayerState.PAUSED) { toggle.innerHTML = '&#9654;'; record.classList.remove('spinning'); }
-              if (e.data === YT.PlayerState.ENDED) switchSong(current + 1, true);
+              if (e.data === YT.PlayerState.ENDED) switchSong(current + 1, true, 1);
             }
           }
         });
@@ -401,12 +401,19 @@ document.addEventListener('click', e => {
       if (player && player.getDuration) timeEl.textContent = `${fmt(player.getCurrentTime())} / ${fmt(player.getDuration())}`;
     }, 400);
   }
-  async function switchSong(index, autoplay) {
+  async function switchSong(index, autoplay, direction) {
     if (switching) return;
     const list = songs();
     const next = ((index % list.length) + list.length) % list.length;
     const song = list[next];
     switching = true;
+    // Reversing: spin the record backwards so the rewind is visible.
+    if (direction === -1) {
+      record.classList.remove('spinning');
+      record.classList.add('reversing');
+      await wait(950);
+      record.classList.remove('reversing');
+    }
     // 1) Needle lifts, current record stops.
     tonearm.classList.remove('dropped');
     record.classList.remove('spinning');
@@ -465,7 +472,7 @@ document.addEventListener('click', e => {
     }
   });
   document.querySelector('#pressNext').addEventListener('click', () => switchSong(current + 1, true));
-  document.querySelector('#pressPrev').addEventListener('click', () => switchSong(current - 1, true));
+  document.querySelector('#pressPrev').addEventListener('click', () => switchSong(current - 1, true, -1));
   // Re-render once content.json arrives so With you cover/title are exact.
   const rerender = setInterval(() => { if (window.__kelanoreSongs) { renderSelector(); clearInterval(rerender); } }, 400);
   setTimeout(() => clearInterval(rerender), 8000);
@@ -509,7 +516,13 @@ document.addEventListener('click', e => {
         await wait(420);
         if (player && player.getDuration) {
           const d = player.getDuration() || 0;
-          if (d > 0 && frac > 0.04) player.seekTo(frac * d, true);
+          if (d > 0 && frac > 0.04) {
+            if (frac * d < (player.getCurrentTime() || 0) - 2) {
+              record.classList.add('reversing');
+              setTimeout(() => record.classList.remove('reversing'), 1400);
+            }
+            player.seekTo(frac * d, true);
+          }
           player.playVideo();
         }
       } else {

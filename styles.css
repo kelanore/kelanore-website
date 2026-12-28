@@ -363,3 +363,6 @@ h2{font-family:Italiana,"Cinzel",Georgia,serif;letter-spacing:.035em}
   transform:translateY(-50%) rotate(24deg);pointer-events:none}
 .tonearm-head::after{left:7px;bottom:-13px}
 @media(max-width:900px){.press-stage{grid-template-columns:minmax(0,1fr)}}
+
+/* Record visibly reverses when rewinding / going to previous song */
+.record.reversing{animation:recordSpin .85s linear infinite reverse}
