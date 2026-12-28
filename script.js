@@ -317,3 +317,138 @@ document.addEventListener('click', e => {
   document.body.appendChild(splat);
   setTimeout(() => splat.remove(), 1450);
 }, true);
+
+// Press kit record player: covers float in as records, needle drops, song plays.
+(function () {
+  const root = document.querySelector('#pressPlayer');
+  if (!root) return;
+  const record = document.querySelector('#pressRecord');
+  const recordCover = document.querySelector('#pressRecordCover');
+  const tonearm = document.querySelector('#pressTonearm');
+  const floating = document.querySelector('#pressFloatingCover');
+  const floatingImg = document.querySelector('#pressFloatingImg');
+  const titleEl = document.querySelector('#pressTitle');
+  const noteEl = document.querySelector('#pressNote');
+  const toggle = document.querySelector('#pressToggle');
+  const timeEl = document.querySelector('#pressTime');
+  const selector = document.querySelector('#pressSelector');
+  const fallback = [
+    { title: 'Orange Marmalade', note: 'New single · sensual, straight-sung R&B', image: '/assets/cover-orange-marmalade.jpg', url: 'https://www.youtube.com/watch?v=nyR1oQHgu3g' },
+    { title: 'With you', note: 'Smooth R&B single · 2026', image: '/assets/cover-with-you-v2.jpg', url: 'https://www.youtube.com/watch?v=DoOQ22rIE_8' },
+    { title: 'Know', note: 'The record that introduced the voice', image: '/assets/cover-know.jpg', url: 'https://www.youtube.com/watch?v=RMqDqJA6NXI' },
+    { title: 'Ou La La', note: "Playful, flirty, and unmistakably Kelanore'", image: '/assets/cover-ou-la-la.jpg', url: 'https://www.youtube.com/watch?v=ea0HVuyp8Ac' },
+    { title: "Ain't No More", note: 'Done means done', image: '/assets/cover-aint-no-more.jpg', url: 'https://www.youtube.com/watch?v=2e4uvHJyX7o' }
+  ];
+  let player = null, current = 0, switching = false, tick = null;
+  const songs = () => {
+    const list = (window.__kelanoreSongs || []).filter(s => /youtube\.com|youtu\.be/.test(s.url || ''));
+    return list.length ? list : fallback;
+  };
+  const vid = url => { try { return new URL(url, location.href).searchParams.get('v'); } catch { return null; } };
+  const fmt = sec => { sec = Math.max(0, Math.floor(sec || 0)); return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`; };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  function renderSelector() {
+    selector.innerHTML = songs().map((s, i) =>
+      `<button type="button" data-index="${i}" class="${i === current ? 'active' : ''}" aria-label="Play ${s.title} in the press kit record player"><img src="${s.image}" alt="${s.title} cover art"><span>${s.title}</span></button>`).join('');
+    selector.querySelectorAll('button').forEach(b => b.addEventListener('click', () => switchSong(Number(b.dataset.index), true)));
+  }
+  function ensureApi() {
+    if (!document.querySelector('script[src*="youtube.com/iframe_api"]')) {
+      const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+    }
+    const poll = setInterval(() => {
+      if (window.YT && YT.Player && !player) {
+        clearInterval(poll);
+        player = new YT.Player('pressFrame', {
+          width: '100%', height: '100%',
+          videoId: vid(songs()[current].url),
+          playerVars: { controls: 0, rel: 0, playsinline: 1, modestbranding: 1 },
+          events: {
+            onStateChange: e => {
+              if (e.data === YT.PlayerState.PLAYING) { toggle.innerHTML = '&#10073;&#10073;'; record.classList.add('spinning'); tonearm.classList.add('dropped'); startTick(); }
+              if (e.data === YT.PlayerState.PAUSED) { toggle.innerHTML = '&#9654;'; record.classList.remove('spinning'); }
+              if (e.data === YT.PlayerState.ENDED) switchSong(current + 1, true);
+            }
+          }
+        });
+      }
+    }, 250);
+    setTimeout(() => clearInterval(poll), 15000);
+  }
+  function startTick() {
+    clearInterval(tick);
+    tick = setInterval(() => {
+      if (player && player.getDuration) timeEl.textContent = `${fmt(player.getCurrentTime())} / ${fmt(player.getDuration())}`;
+    }, 400);
+  }
+  async function switchSong(index, autoplay) {
+    if (switching) return;
+    const list = songs();
+    const next = ((index % list.length) + list.length) % list.length;
+    const song = list[next];
+    switching = true;
+    // 1) Needle lifts, current record stops.
+    tonearm.classList.remove('dropped');
+    record.classList.remove('spinning');
+    if (player && player.pauseVideo) player.pauseVideo();
+    await wait(520);
+    // 2) New cover floats in from the side, morphing into a round record.
+    floatingImg.src = song.image;
+    floating.hidden = false;
+    floating.classList.remove('as-record');
+    const stage = root.querySelector('.turntable').getBoundingClientRect();
+    const platter = root.querySelector('.platter').getBoundingClientRect();
+    const size = platter.width * 0.91;
+    floating.style.width = `${size}px`;
+    const startX = stage.width * 0.72, startY = -size * 0.25;
+    const endX = (platter.left - stage.left) + (platter.width - size) / 2;
+    const endY = (platter.top - stage.top) + (platter.height - size) / 2;
+    floating.style.left = '0'; floating.style.top = '0';
+    const anim = floating.animate([
+      { transform: `translate(${startX}px, ${startY}px) rotate(14deg) scale(.55)`, opacity: 0, borderRadius: '18px' },
+      { transform: `translate(${(startX + endX) / 2}px, ${Math.min(startY, endY) - 46}px) rotate(-7deg) scale(.82)`, opacity: 1, borderRadius: '34px', offset: .48 },
+      { transform: `translate(${endX}px, ${endY}px) rotate(0deg) scale(1)`, opacity: 1, borderRadius: '50%' }
+    ], { duration: 1450, easing: 'cubic-bezier(.22,.9,.28,1)', fill: 'forwards' });
+    setTimeout(() => floating.classList.add('as-record'), 620);
+    await anim.finished.catch(() => {});
+    // 3) It lands on the platter and becomes the spinning record.
+    current = next;
+    recordCover.src = song.image;
+    recordCover.alt = `${song.title} cover art as a record`;
+    titleEl.textContent = song.title;
+    noteEl.textContent = song.note || '';
+    renderSelector();
+    floating.hidden = true;
+    anim.cancel();
+    record.classList.add('spinning');
+    // 4) Needle drops, then the song plays.
+    await wait(240);
+    tonearm.classList.add('dropped');
+    await wait(720);
+    ensureApi();
+    if (player && player.loadVideoById) {
+      if (autoplay) player.loadVideoById(vid(song.url));
+      else player.cueVideoById(vid(song.url));
+    }
+    switching = false;
+  }
+  toggle.addEventListener('click', async () => {
+    ensureApi();
+    if (!player || !player.getPlayerState) { await switchSong(current, true); return; }
+    if (player.getPlayerState() === YT.PlayerState.PLAYING) {
+      player.pauseVideo(); tonearm.classList.remove('dropped');
+    } else {
+      tonearm.classList.add('dropped');
+      await wait(650);
+      player.playVideo();
+    }
+  });
+  document.querySelector('#pressNext').addEventListener('click', () => switchSong(current + 1, true));
+  document.querySelector('#pressPrev').addEventListener('click', () => switchSong(current - 1, true));
+  // Re-render once content.json arrives so With you cover/title are exact.
+  const rerender = setInterval(() => { if (window.__kelanoreSongs) { renderSelector(); clearInterval(rerender); } }, 400);
+  setTimeout(() => clearInterval(rerender), 8000);
+  renderSelector();
+  ensureApi();
+})();

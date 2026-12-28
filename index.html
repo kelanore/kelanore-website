@@ -10,7 +10,7 @@
   <meta property="og:description" content="Smooth R&B — intimate, sensual, and soul-deep.">
   <meta property="og:image" content="/assets/kelanore-live-red-green-mic.jpg">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23e86a17'/><text x='50' y='66' font-size='58' text-anchor='middle' fill='%23fff7ed' font-family='Georgia'>K</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;0,6..96,900;1,6..96,600;1,6..96,800&family=Italiana&family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;0,6..96,900;1,6..96,600;1,6..96,800&family=Italiana&family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css?v=20261228-record">
 
   <style>
     /* Purple loading bar with moving music notes (inline so it shows instantly on slow WiFi) */
@@ -128,6 +128,32 @@
         <div class="actions"><a class="button primary" data-mailto href="mailto:kelanore@gmail.com?subject=Kelanore%27%20press%20%2F%20radio%20%2F%20sync%20inquiry">Email Kelanore'</a><a class="button ghost" data-link="listenUrl" href="https://distrokid.com/hyperfollow/kelanore/orange-marmalade" target="_blank" rel="noopener">Listen first</a></div>
       </div>
       <figure class="press-photo"><img data-image="pressImage" src="/assets/kelanore-gold-sequin-portrait.jpg" alt="Kelanore' press portrait in gold sequins"></figure>
+
+      <div class="press-player" id="pressPlayer">
+        <div class="press-player-head">
+          <div><p class="eyebrow">Press listening station</p><h3>Drop the needle on Kelanore'</h3></div>
+          <p>For radio, sync, booking, and collaborators — switch songs and watch each cover float onto the turntable.</p>
+        </div>
+        <div class="press-stage">
+          <div class="turntable" aria-label="Animated Kelanore' record player">
+            <div class="platter"><div class="record" id="pressRecord"><img id="pressRecordCover" src="/assets/cover-orange-marmalade.jpg" alt="Orange Marmalade cover art as a record"><span class="record-label"></span></div><span class="spindle"></span></div>
+            <div class="tonearm" id="pressTonearm"><span class="tonearm-pivot"></span><span class="tonearm-arm"></span><span class="tonearm-head"></span></div>
+            <div class="floating-cover" id="pressFloatingCover" hidden><img id="pressFloatingImg" alt=""></div>
+            <span class="turntable-brand">Kelanore'</span>
+          </div>
+          <div class="press-screen">
+            <div id="pressFrame"></div>
+            <p class="press-now"><span>Now spinning</span><strong id="pressTitle">Orange Marmalade</strong><small id="pressNote">New single · sensual, straight-sung R&amp;B</small></p>
+            <div class="press-controls">
+              <button id="pressPrev" type="button" aria-label="Previous song">&#9198;</button>
+              <button id="pressToggle" class="press-play" type="button" aria-label="Play or pause">&#9654;</button>
+              <button id="pressNext" type="button" aria-label="Next song">&#9197;</button>
+              <span id="pressTime">0:00 / 0:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="press-selector" id="pressSelector" aria-label="Choose a Kelanore' song"></div>
+      </div>
     </section>
 
     <section id="join" class="section join-section">
@@ -179,6 +205,6 @@
       <p class="player-foot">Playing right here on kelanore.com &middot; Smooth R&amp;B &mdash; intimate, sensual, and soul-deep.</p>
     </div>
   </div>
-  <script src="/script.js"></script>
+  <script src="/script.js?v=20261228-record"></script>
 </body>
 </html>
