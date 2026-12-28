@@ -310,7 +310,7 @@ document.addEventListener('click', e => {
       delete el.dataset.jamDelaying;
       const win = window.open(url, '_blank', 'noopener');
       if (!win) window.location.href = url;
-    }, 2600);
+    }, 4100);
   }
   el.classList.remove('jelly-clicked');
   void el.offsetWidth;
