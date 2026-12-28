@@ -1,3 +1,9 @@
+// Always open at the top of the page, never restored to the bottom.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+window.addEventListener('load', () => window.scrollTo(0, 0));
+window.addEventListener('pageshow', () => window.scrollTo(0, 0));
+
 const fallbackSongs = [];
 async function loadContent() {
   try {
