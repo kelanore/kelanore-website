@@ -29,7 +29,7 @@ async function loadContent() {
     songs.innerHTML = (content.songs || fallbackSongs).map((song) => `
       <a class="song-card" href="${song.url}" target="_blank" rel="noopener">
         <img src="${song.image}" alt="Kelanore' — ${song.title}" loading="lazy">
-        <div><h3>${song.title}</h3><p>${song.note}</p><span>Listen →</span></div>
+        <div><h3>${song.title}</h3><p>${song.note}</p><span>Watch on YouTube →</span></div>
       </a>`).join('');
     const gallery = document.querySelector('#galleryGrid');
     gallery.innerHTML = (content.gallery || []).map((image, index) => `

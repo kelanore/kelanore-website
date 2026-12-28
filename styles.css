@@ -91,3 +91,6 @@ h2{font-family:Italiana,"Cinzel",Georgia,serif;letter-spacing:.035em}
   color:#050505;opacity:.10;filter:blur(2px);transform:scaleY(-1);
   -webkit-mask-image:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.9) 100%);
   mask-image:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.9) 100%)}
+
+/* Five singles across on desktop, each linked to its YouTube release */
+@media(min-width:1100px){.song-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
