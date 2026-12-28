@@ -35,3 +35,14 @@ h1,h2{font-family:Fraunces,Georgia,"Times New Roman",serif}
 .section{scroll-margin-top:92px}
 @media(min-width:1100px){.hero{grid-template-columns:1.08fr .92fr;padding-left:6vw;padding-right:6vw}.section{padding-left:6vw;padding-right:6vw}.song-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:900px){.site-header{gap:.6rem}.brand{font-size:2.15rem}nav{justify-content:flex-start}.header-listen{display:none}main{padding-top:76px}}
+
+/* Transparent tan marble running through the whole site */
+body{background:linear-gradient(135deg,#f3dfc2 0%,#fff3df 38%,#ecd2ae 72%,#f8e7cd 100%)}
+body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.34;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900' viewBox='0 0 900 900'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.018' numOctaves='5' seed='18'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.28 0 0 0 0 0.13 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23m)'/%3E%3Cpath d='M-80 190 C150 90 260 330 480 230 S760 90 980 210' fill='none' stroke='%23a66a2c' stroke-width='3' opacity='.28'/%3E%3Cpath d='M-60 610 C180 500 300 760 540 640 S790 500 970 650' fill='none' stroke='%237c4a18' stroke-width='2' opacity='.22'/%3E%3Cpath d='M120 -40 C240 180 90 360 230 560 S360 820 300 960' fill='none' stroke='%23c58a3d' stroke-width='2' opacity='.2'/%3E%3C/svg%3E");background-size:900px 900px}
+.site-header{z-index:50;background:rgba(255,243,223,.88);backdrop-filter:blur(16px) saturate(1.15)}
+main,footer{position:relative;z-index:2}
+.hero,.section,.videos-section,.join-section{background-color:rgba(255,243,223,.72)}
+.music-section,.about-section,.gallery-section,.press-section{background-color:rgba(255,250,240,.68)}
+.shows-section{background:linear-gradient(135deg,rgba(255,226,184,.78),rgba(255,250,240,.68))}
+.merch-section{background:linear-gradient(135deg,rgba(43,22,8,.94),rgba(92,48,16,.90))}
+.song-card,.video-note,.announcement-card{background:rgba(255,250,240,.86);backdrop-filter:blur(8px)}
