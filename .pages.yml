@@ -25,6 +25,7 @@ content:
       - { name: aboutImage, label: About photo, type: image }
       - { name: pressImage, label: Press photo, type: image }
       - { name: bookingText, label: Booking/contact text, type: text }
+      - { name: merchText, label: Merch announcement text, type: text }
       - name: songs
         label: Songs
         type: object
