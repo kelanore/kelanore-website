@@ -46,3 +46,10 @@ main,footer{position:relative;z-index:2}
 .shows-section{background:linear-gradient(135deg,rgba(255,226,184,.78),rgba(255,250,240,.68))}
 .merch-section{background:linear-gradient(135deg,rgba(43,22,8,.94),rgba(92,48,16,.90))}
 .song-card,.video-note,.announcement-card{background:rgba(255,250,240,.86);backdrop-filter:blur(8px)}
+
+/* Kelanore' neo-soul star name: black, elegant, high-contrast */
+.brand{font-family:"Bodoni Moda",Didot,"Playfair Display",Georgia,serif;font-size:2rem;font-weight:900;letter-spacing:.045em;color:#050505;text-shadow:0 1px 0 rgba(255,255,255,.65),2px 2px 0 rgba(198,138,61,.22)}
+.brand::after{content:"";display:block;height:2px;margin-top:2px;background:linear-gradient(90deg,#050505,#c58a3d,transparent)}
+.hero-copy h1{font-family:"Bodoni Moda",Didot,"Playfair Display",Georgia,serif;font-weight:900;letter-spacing:-.035em;color:#050505;text-shadow:3px 3px 0 rgba(198,138,61,.20)}
+h2{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:800;color:#17100a}
+@media(max-width:900px){.brand{font-size:1.45rem}}
