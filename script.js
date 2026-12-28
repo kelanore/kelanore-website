@@ -469,6 +469,60 @@ document.addEventListener('click', e => {
   // Re-render once content.json arrives so With you cover/title are exact.
   const rerender = setInterval(() => { if (window.__kelanoreSongs) { renderSelector(); clearInterval(rerender); } }, 400);
   setTimeout(() => clearInterval(rerender), 8000);
+
+  // Interactive needle: drag it onto the record to play/scrub, drag back to pause.
+  const arm = document.querySelector('#pressTonearmArm');
+  if (arm) {
+    let dragging = false;
+    const pivotCenter = () => {
+      const r = root.querySelector('.tonearm-pivot').getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    };
+    const angleFromPointer = e => {
+      const p = pivotCenter();
+      // Arm extends left from pivot; angle 0 = pointing left, negative = down onto record.
+      let deg = Math.atan2(e.clientY - p.y, p.x - e.clientX) * 180 / Math.PI;
+      return Math.max(-42, Math.min(-8, -deg));
+    };
+    arm.addEventListener('pointerdown', e => {
+      dragging = true;
+      tonearm.classList.add('dragging');
+      arm.setPointerCapture(e.pointerId);
+      arm.style.transform = `rotate(${angleFromPointer(e)}deg)`;
+      e.preventDefault();
+    });
+    arm.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      arm.style.transform = `rotate(${angleFromPointer(e)}deg)`;
+    });
+    const release = async e => {
+      if (!dragging) return;
+      dragging = false;
+      tonearm.classList.remove('dragging');
+      const angle = angleFromPointer(e);
+      arm.style.transform = '';
+      ensureApi();
+      if (angle <= -22) {
+        // On the record: outer groove = start, inner groove = later in the song.
+        tonearm.classList.add('dropped');
+        const frac = Math.min(1, Math.max(0, (-angle - 22) / 18));
+        await wait(420);
+        if (player && player.getDuration) {
+          const d = player.getDuration() || 0;
+          if (d > 0 && frac > 0.04) player.seekTo(frac * d, true);
+          player.playVideo();
+        }
+      } else {
+        tonearm.classList.remove('dropped');
+        if (player && player.pauseVideo) player.pauseVideo();
+      }
+    };
+    arm.addEventListener('pointerup', release);
+    arm.addEventListener('pointercancel', release);
+    arm.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle.click(); }
+    });
+  }
   renderSelector();
   ensureApi();
 })();

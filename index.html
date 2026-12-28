@@ -10,7 +10,7 @@
   <meta property="og:description" content="Smooth R&B — intimate, sensual, and soul-deep.">
   <meta property="og:image" content="/assets/kelanore-live-red-green-mic.jpg">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23e86a17'/><text x='50' y='66' font-size='58' text-anchor='middle' fill='%23fff7ed' font-family='Georgia'>K</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;0,6..96,900;1,6..96,600;1,6..96,800&family=Italiana&family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css?v=20261228-blurcover">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;0,6..96,900;1,6..96,600;1,6..96,800&family=Italiana&family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css?v=20261228-needle">
 
   <style>
     /* Purple loading bar with moving music notes (inline so it shows instantly on slow WiFi) */
@@ -137,7 +137,7 @@
         <div class="press-stage">
           <div class="turntable" aria-label="Animated Kelanore' record player">
             <div class="platter"><div class="record" id="pressRecord"><img id="pressRecordCover" src="/assets/cover-orange-marmalade.jpg" alt="Orange Marmalade cover art as a record"><span class="record-label"></span></div><span class="spindle"></span></div>
-            <div class="tonearm" id="pressTonearm"><span class="tonearm-pivot"></span><span class="tonearm-arm"></span><span class="tonearm-head"></span></div>
+            <div class="tonearm" id="pressTonearm"><span class="tonearm-pivot"></span><span class="tonearm-arm" id="pressTonearmArm" role="slider" aria-label="Drag the needle onto the record to play, drag it back to pause" tabindex="0"><span class="tonearm-head"></span></span></div>
             <div class="floating-cover" id="pressFloatingCover" hidden><img id="pressFloatingImg" alt=""></div>
             <span class="turntable-brand">Kelanore'</span>
           </div>
@@ -205,6 +205,6 @@
       <p class="player-foot">Playing right here on kelanore.com &middot; Smooth R&amp;B &mdash; intimate, sensual, and soul-deep.</p>
     </div>
   </div>
-  <script src="/script.js?v=20261228-blurcover"></script>
+  <script src="/script.js?v=20261228-needle"></script>
 </body>
 </html>
