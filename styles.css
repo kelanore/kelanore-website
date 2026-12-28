@@ -412,3 +412,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(180deg,rgba(255,243,223,.38),rgba(243,223,194,.18) 45%,rgba(255,243,223,.42))}
 main,section,header,footer{background:transparent}
+
+/* Press section sits on the marble like the rest of the site */
+#press{background:transparent!important;color:var(--ink)}
+#press h2,#press h3{color:#17110d}
+.press-section{background:transparent!important;color:var(--ink)}
+.press-section h2,.press-section .eyebrow{color:#17110d}
+.press-section .button.ghost{border-color:#571f02;color:#571f02}
