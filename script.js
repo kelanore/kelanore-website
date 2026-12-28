@@ -293,6 +293,8 @@ if (siteLoader) {
   renderPlaylist();
 })();
 
+// Preload photographic jam so the first Orange Marmalade click splatters instantly.
+[1,2,3,4,5,6,7].forEach(n => { const i = new Image(); i.src = `/assets/jam-real-${n}.webp`; });
 // Slow orange jelly/splatter on any button that mentions Orange Marmalade.
 document.addEventListener('click', e => {
   const el = e.target.closest('a, button');
@@ -304,24 +306,23 @@ document.addEventListener('click', e => {
   void el.offsetWidth;
   el.classList.add('jelly-clicked');
   setTimeout(() => el.classList.remove('jelly-clicked'), 1200);
-  // Jam all over the page: big glossy splats, drips, and peel bits everywhere.
+  // Photographic marmalade jam all over the page, sliding down.
   const layer = document.createElement('div');
   layer.className = 'jam-layer';
   const vw = window.innerWidth, vh = window.innerHeight;
-  let html = '<svg width="0" height="0" style="position:absolute"><defs><filter id="jamOrganic" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.055" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="34"/></filter></defs></svg>';
-  for (let i = 0; i < 16; i++) {
-    const nearClick = i < 5;
-    const x = nearClick ? e.clientX + (Math.random() - .5) * vw * .55 : Math.random() * vw;
-    const y = nearClick ? e.clientY + (Math.random() - .5) * vh * .55 : Math.random() * vh;
-    const size = nearClick ? 150 + Math.random() * 210 : 80 + Math.random() * 190;
-    const r1 = 38 + Math.random() * 30, r2 = 100 - r1, r3 = 40 + Math.random() * 28, r4 = 100 - r3;
-    html += `<span class="jam-splat" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${size.toFixed(0)}px;height:${(size * (.72 + Math.random() * .4)).toFixed(0)}px;--rot:${(Math.random() * 360).toFixed(0)}deg;border-radius:${r1}% ${r2}% ${r3}% ${r4}%/${r4}% ${r3}% ${r2}% ${r1}%;animation-delay:${(Math.random() * .22).toFixed(2)}s;--slide:${(70 + Math.random() * 130).toFixed(0)}px"></span>`;
-    if (i % 2 === 0) html += `<span class="jam-drip" style="left:${(x + size * .35).toFixed(0)}px;top:${(y + size * .55).toFixed(0)}px;height:${(70 + Math.random() * 150).toFixed(0)}px;animation-delay:${(.15 + Math.random() * .3).toFixed(2)}s"></span>`;
-    if (i % 3 === 0) html += `<span class="jam-peel" style="left:${(Math.random() * vw).toFixed(0)}px;top:${(Math.random() * vh).toFixed(0)}px;--rot:${(Math.random() * 360).toFixed(0)}deg;animation-delay:${(Math.random() * .3).toFixed(2)}s"></span>`;
+  let html = '';
+  for (let i = 0; i < 13; i++) {
+    const n = 1 + Math.floor(Math.random() * 7);
+    const nearClick = i < 4;
+    const w = nearClick ? 300 + Math.random() * 280 : 190 + Math.random() * 300;
+    const x = nearClick ? e.clientX - w / 2 + (Math.random() - .5) * vw * .6 : Math.random() * vw - w * .3;
+    const y = nearClick ? e.clientY - w / 2 + (Math.random() - .5) * vh * .6 : Math.random() * vh - w * .3;
+    const flip = Math.random() > .5 ? -1 : 1;
+    html += `<img class="jam-photo" src="/assets/jam-real-${n}.webp" alt="" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${w.toFixed(0)}px;--rot:${((Math.random() * 36 - 18) * flip).toFixed(0)}deg;--slide:${(90 + Math.random() * 170).toFixed(0)}px;animation-delay:${(Math.random() * .3).toFixed(2)}s">`;
   }
   layer.innerHTML = html;
   document.body.appendChild(layer);
-  setTimeout(() => layer.remove(), 3500);
+  setTimeout(() => layer.remove(), 3900);
 }, true);
 
 // Press kit record player: covers float in as records, needle drops, song plays.

@@ -315,3 +315,15 @@ h2{font-family:Italiana,"Cinzel",Georgia,serif;letter-spacing:.035em}
   82%{opacity:.92;transform:scaleY(1) translateY(42px)}
   100%{opacity:0;transform:scaleY(1.06) translateY(72px)}}
 @media(prefers-reduced-motion:reduce){.jam-splat,.jam-drip,.jam-peel{animation-duration:.9s}}
+
+/* Photographic marmalade jam splats sliding down the page */
+.jam-photo{position:absolute;opacity:0;pointer-events:none;will-change:transform,opacity;
+  filter:drop-shadow(0 16px 18px rgba(120,45,5,.35));
+  animation:jamPhotoSlide 3.4s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes jamPhotoSlide{
+  0%{opacity:0;transform:translateY(-14px) scale(.72) rotate(var(--rot))}
+  14%{opacity:.97;transform:translateY(0) scale(1.04,.96) rotate(var(--rot))}
+  28%{transform:translateY(calc(var(--slide,110px)*.18)) scale(.99,1.02) rotate(var(--rot))}
+  62%{opacity:.95;transform:translateY(calc(var(--slide,110px)*.62)) scale(1,1.03) skewX(-.8deg) rotate(var(--rot))}
+  100%{opacity:0;transform:translateY(var(--slide,110px)) scale(.99,1.05) rotate(var(--rot))}}
+@media(prefers-reduced-motion:reduce){.jam-photo{animation-duration:.9s}}
