@@ -229,6 +229,8 @@ if (siteLoader) {
   }
   function playVideo(id, title, index) {
     currentIndex = index;
+    const coverSong = playlist()[index];
+    if (coverSong && coverSong.image) overlay.querySelector('.player-shell').style.setProperty('--player-cover', `url('${coverSong.image}')`);
     titleEl.textContent = title || 'Now playing';
     setStatus('♪ Loading your song…');
     renderPlaylist();
@@ -432,6 +434,7 @@ document.addEventListener('click', e => {
     // 3) It lands on the platter and becomes the spinning record.
     current = next;
     recordCover.src = song.image;
+    root.querySelector('.press-screen').style.setProperty('--press-cover', `url('${song.image}')`);
     recordCover.alt = `${song.title} cover art as a record`;
     titleEl.textContent = song.title;
     noteEl.textContent = song.note || '';
