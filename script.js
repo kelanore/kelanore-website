@@ -304,18 +304,24 @@ document.addEventListener('click', e => {
   void el.offsetWidth;
   el.classList.add('jelly-clicked');
   setTimeout(() => el.classList.remove('jelly-clicked'), 1200);
-  const splat = document.createElement('div');
-  splat.className = 'jelly-splatter';
-  splat.style.left = `${e.clientX}px`;
-  splat.style.top = `${e.clientY}px`;
-  splat.innerHTML = '<span class="jelly-blob"></span>' + Array.from({ length: 12 }, (_, i) => {
-    const angle = (i / 12) * Math.PI * 2 + Math.random() * 0.5;
-    const dist = 70 + Math.random() * 95;
-    const dx = Math.cos(angle) * dist, dy = Math.sin(angle) * dist + 26;
-    return `<span class="jelly-drop" style="--dx:${dx.toFixed(0)}px;--dy:${dy.toFixed(0)}px;--rot:${(Math.random() * 260 - 130).toFixed(0)}deg"></span>`;
-  }).join('');
-  document.body.appendChild(splat);
-  setTimeout(() => splat.remove(), 1450);
+  // Jam all over the page: big glossy splats, drips, and peel bits everywhere.
+  const layer = document.createElement('div');
+  layer.className = 'jam-layer';
+  const vw = window.innerWidth, vh = window.innerHeight;
+  let html = '';
+  for (let i = 0; i < 30; i++) {
+    const nearClick = i < 7;
+    const x = nearClick ? e.clientX + (Math.random() - .5) * vw * .55 : Math.random() * vw;
+    const y = nearClick ? e.clientY + (Math.random() - .5) * vh * .55 : Math.random() * vh;
+    const size = nearClick ? 120 + Math.random() * 190 : 55 + Math.random() * 165;
+    const r1 = 38 + Math.random() * 30, r2 = 100 - r1, r3 = 40 + Math.random() * 28, r4 = 100 - r3;
+    html += `<span class="jam-splat" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${size.toFixed(0)}px;height:${(size * (.72 + Math.random() * .4)).toFixed(0)}px;--rot:${(Math.random() * 360).toFixed(0)}deg;border-radius:${r1}% ${r2}% ${r3}% ${r4}%/${r4}% ${r3}% ${r2}% ${r1}%;animation-delay:${(Math.random() * .28).toFixed(2)}s"></span>`;
+    if (i % 2 === 0) html += `<span class="jam-drip" style="left:${(x + size * .35).toFixed(0)}px;top:${(y + size * .55).toFixed(0)}px;height:${(70 + Math.random() * 150).toFixed(0)}px;animation-delay:${(.15 + Math.random() * .3).toFixed(2)}s"></span>`;
+    if (i % 3 === 0) html += `<span class="jam-peel" style="left:${(Math.random() * vw).toFixed(0)}px;top:${(Math.random() * vh).toFixed(0)}px;--rot:${(Math.random() * 360).toFixed(0)}deg;animation-delay:${(Math.random() * .3).toFixed(2)}s"></span>`;
+  }
+  layer.innerHTML = html;
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 2900);
 }, true);
 
 // Press kit record player: covers float in as records, needle drops, song plays.

@@ -247,3 +247,37 @@ h2{font-family:Italiana,"Cinzel",Georgia,serif;letter-spacing:.035em}
 .press-now small{color:#e8c9a0}
 .press-controls button{font-family:Archivo,sans-serif}
 .press-player-head h3{font-family:Fraunces,Georgia,serif}
+
+/* Orange marmalade jam splattered all over the page */
+.jam-layer{position:fixed;inset:0;z-index:10002;pointer-events:none;overflow:hidden}
+.jam-splat{position:absolute;opacity:0;will-change:transform,opacity;
+  background:
+    radial-gradient(circle at 32% 28%,rgba(255,224,170,.95) 0 8%,transparent 22%),
+    radial-gradient(circle at 62% 58%,#ffb347 0 18%,#f97316 46%,#ea580c 78%,#c2410c 100%);
+  filter:drop-shadow(0 10px 14px rgba(194,65,12,.45));
+  animation:jamSplat 2.5s cubic-bezier(.16,.84,.3,1) forwards}
+.jam-splat::before,.jam-splat::after{content:"";position:absolute;border-radius:58% 42% 55% 45%/48% 60% 40% 52%;
+  background:radial-gradient(circle at 35% 30%,#fdba74,#f97316 65%,#ea580c)}
+.jam-splat::before{width:42%;height:42%;left:-24%;top:38%}
+.jam-splat::after{width:34%;height:34%;right:-18%;top:8%}
+.jam-drip{position:absolute;width:12px;border-radius:999px;opacity:0;
+  background:linear-gradient(180deg,#f97316,#ea580c 70%,#ffb347);
+  filter:drop-shadow(0 6px 8px rgba(194,65,12,.4));
+  animation:jamDrip 2.5s ease-in forwards}
+.jam-peel{position:absolute;width:34px;height:13px;border-radius:999px 999px 999px 4px;opacity:0;
+  background:linear-gradient(90deg,#ffedd5,#fb923c 45%,#ea580c);
+  box-shadow:inset 0 -3px 0 rgba(255,243,223,.85),0 8px 14px rgba(194,65,12,.35);
+  animation:jamSplat 2.5s cubic-bezier(.16,.84,.3,1) forwards}
+@keyframes jamSplat{
+  0%{opacity:0;transform:scale(.18) rotate(var(--rot))}
+  16%{opacity:.97;transform:scale(1.18) rotate(var(--rot))}
+  30%{transform:scale(.94) rotate(var(--rot))}
+  46%{transform:scale(1.05) translateY(6px) rotate(var(--rot))}
+  72%{opacity:.94;transform:scale(1) translateY(20px) rotate(var(--rot))}
+  100%{opacity:0;transform:scale(1.02) translateY(44px) rotate(var(--rot))}}
+@keyframes jamDrip{
+  0%{opacity:0;transform:scaleY(.15);transform-origin:top}
+  22%{opacity:.95}
+  70%{opacity:.9;transform:scaleY(1) translateY(12px)}
+  100%{opacity:0;transform:scaleY(1.08) translateY(38px)}}
+@media(prefers-reduced-motion:reduce){.jam-splat,.jam-drip,.jam-peel{animation-duration:.8s}}
