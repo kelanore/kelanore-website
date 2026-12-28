@@ -163,7 +163,7 @@ if (siteLoader) {
     { title: 'With you', url: 'https://www.youtube.com/watch?v=DoOQ22rIE_8' },
     { title: 'Know', url: 'https://www.youtube.com/watch?v=RMqDqJA6NXI' },
     { title: 'Ou La La', url: 'https://www.youtube.com/watch?v=ea0HVuyp8Ac' },
-    { title: "Ain't No More", url: 'https://www.youtube.com/watch?v=2e4uvHJyX7o' }
+    { title: "Ain't No More", url: 'https://www.youtube.com/watch?v=nU21PQDVCF8' }
   ];
   function playlist() {
     const songs = (window.__kelanoreSongs || []).filter(s => /youtube\.com|youtu\.be/.test(s.url || ''));
@@ -337,7 +337,7 @@ document.addEventListener('click', e => {
     { title: 'With you', note: 'Smooth R&B single · 2026', image: '/assets/cover-with-you-v2.jpg', url: 'https://www.youtube.com/watch?v=DoOQ22rIE_8' },
     { title: 'Know', note: 'The record that introduced the voice', image: '/assets/cover-know.jpg', url: 'https://www.youtube.com/watch?v=RMqDqJA6NXI' },
     { title: 'Ou La La', note: "Playful, flirty, and unmistakably Kelanore'", image: '/assets/cover-ou-la-la.jpg', url: 'https://www.youtube.com/watch?v=ea0HVuyp8Ac' },
-    { title: "Ain't No More", note: 'Done means done', image: '/assets/cover-aint-no-more.jpg', url: 'https://www.youtube.com/watch?v=2e4uvHJyX7o' }
+    { title: "Ain't No More", note: 'Done means done', image: '/assets/cover-aint-no-more.jpg', url: 'https://www.youtube.com/watch?v=nU21PQDVCF8' }
   ];
   let player = null, current = 0, switching = false, tick = null;
   const songs = () => {
