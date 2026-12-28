@@ -35,21 +35,23 @@ async function loadContent() {
 document.querySelector('#year').textContent = new Date().getFullYear();
 loadContent();
 
-// Desktop mouse movement: drag the tab bar sideways and drag the Kelanore' signature name.
+// Desktop mouse movement without breaking normal tab clicks.
 const tabBar = document.querySelector('nav');
 if (tabBar) {
   let down=false,startX=0,startScroll=0,moved=false;
-  tabBar.addEventListener('pointerdown',e=>{down=true;moved=false;startX=e.clientX;startScroll=tabBar.scrollLeft;tabBar.setPointerCapture(e.pointerId)});
-  tabBar.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-startX;if(Math.abs(dx)>4)moved=true;tabBar.scrollLeft=startScroll-dx});
-  tabBar.addEventListener('pointerup',()=>{down=false});
-  tabBar.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}},true);
+  tabBar.addEventListener('pointerdown',e=>{
+    if (e.target.closest('a')) return; // let tabs click normally
+    down=true;moved=false;startX=e.clientX;startScroll=tabBar.scrollLeft;
+  });
+  window.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-startX;if(Math.abs(dx)>6)moved=true;if(moved)tabBar.scrollLeft=startScroll-dx});
+  window.addEventListener('pointerup',()=>{down=false;moved=false});
 }
 const brand = document.querySelector('.draggable-brand');
 if (brand) {
-  let dragging=false,offsetX=0,offsetY=0,movedBrand=false;
-  brand.addEventListener('pointerdown',e=>{dragging=true;movedBrand=false;const r=brand.getBoundingClientRect();offsetX=e.clientX-r.left;offsetY=e.clientY-r.top;brand.setPointerCapture(e.pointerId)});
-  brand.addEventListener('pointermove',e=>{if(!dragging)return;movedBrand=true;brand.style.transform=`translate(${e.clientX-offsetX-brand.offsetLeft}px, ${e.clientY-offsetY-brand.offsetTop}px) rotate(-2deg)`});
-  brand.addEventListener('pointerup',()=>{dragging=false});
+  let dragging=false,startX=0,startY=0,baseX=0,baseY=0,movedBrand=false;
+  brand.addEventListener('pointerdown',e=>{dragging=true;movedBrand=false;startX=e.clientX;startY=e.clientY;const m=new DOMMatrixReadOnly(getComputedStyle(brand).transform);baseX=m.m41;baseY=m.m42});
+  window.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.hypot(dx,dy)>6)movedBrand=true;if(movedBrand)brand.style.transform=`translate(${baseX+dx}px, ${baseY+dy}px) rotate(-2deg)`});
+  window.addEventListener('pointerup',()=>{dragging=false});
   brand.addEventListener('click',e=>{if(movedBrand){e.preventDefault();movedBrand=false}});
   brand.addEventListener('dblclick',e=>{e.preventDefault();brand.style.transform=''});
 }
