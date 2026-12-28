@@ -78,3 +78,16 @@ h2{font-family:Italiana,"Cinzel",Georgia,serif;letter-spacing:.035em}
 .single-card .button.ghost{background:rgba(255,243,223,.55);border-color:#571f02;color:#571f02;backdrop-filter:blur(3px)}
 .single-card a{cursor:pointer}
 @media(max-width:900px){.single-card{cursor:default;padding:2rem 1.4rem 3.2rem}.single-card::before{background-size:132% 150%}}
+
+/* Black KELANORE' hero name with a faded reflective echo behind it */
+.hero-copy h1{position:relative;isolation:isolate}
+.hero-copy h1::before{content:attr(data-text);position:absolute;left:.055em;top:.075em;z-index:-1;
+  font:inherit;letter-spacing:inherit;text-transform:uppercase;white-space:nowrap;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(190,190,195,.75) 32%,rgba(70,70,78,.55) 52%,rgba(215,215,220,.8) 72%,rgba(40,40,46,.35) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  opacity:.42;filter:blur(1px);transform:skewX(-4deg)}
+.hero-copy h1::after{content:attr(data-text);position:absolute;left:0;top:96%;z-index:-1;
+  font:inherit;letter-spacing:inherit;text-transform:uppercase;white-space:nowrap;pointer-events:none;
+  color:#050505;opacity:.10;filter:blur(2px);transform:scaleY(-1);
+  -webkit-mask-image:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.9) 100%);
+  mask-image:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.9) 100%)}

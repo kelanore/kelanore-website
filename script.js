@@ -12,7 +12,7 @@ async function loadContent() {
     const content = await response.json();
     document.querySelectorAll('[data-field]').forEach((el) => {
       const value = content[el.dataset.field];
-      if (value) el.textContent = value;
+      if (value) { el.textContent = value; if (el.tagName === 'H1') el.dataset.text = value; }
     });
     document.querySelectorAll('[data-link]').forEach((el) => {
       const value = content[el.dataset.link];
