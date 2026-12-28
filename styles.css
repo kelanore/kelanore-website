@@ -419,3 +419,15 @@ main,section,header,footer{background:transparent}
 .press-section{background:transparent!important;color:var(--ink)}
 .press-section h2,.press-section .eyebrow{color:#17110d}
 .press-section .button.ghost{border-color:#571f02;color:#571f02}
+
+/* Marmalade slime: gooey stretch, squash and ooze while sliding */
+.jam-photo{animation:jamSlimeSlide 4s cubic-bezier(.25,.6,.35,1) forwards}
+@keyframes jamSlimeSlide{
+  0%{opacity:0;transform:translateY(-18px) scale(.68,.78) rotate(var(--rot))}
+  12%{opacity:.97;transform:translateY(2px) scale(1.12,.86) rotate(var(--rot))}
+  24%{transform:translateY(calc(var(--slide,120px)*.14)) scale(.94,1.1) skewX(-2deg) rotate(var(--rot))}
+  42%{transform:translateY(calc(var(--slide,120px)*.36)) scale(1.05,.95) skewX(1.6deg) rotate(var(--rot))}
+  62%{opacity:.96;transform:translateY(calc(var(--slide,120px)*.62)) scale(.97,1.08) skewX(-1.2deg) rotate(var(--rot))}
+  82%{opacity:.9;transform:translateY(calc(var(--slide,120px)*.86)) scale(1.02,.98) rotate(var(--rot))}
+  100%{opacity:0;transform:translateY(var(--slide,120px)) scale(.98,1.06) rotate(var(--rot))}}
+@media(prefers-reduced-motion:reduce){.jam-photo{animation-duration:.9s}}

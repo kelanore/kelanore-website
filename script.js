@@ -312,7 +312,11 @@ document.addEventListener('click', e => {
     setTimeout(() => {
       delete el.dataset.jamDelaying;
       const win = window.open(url, '_blank', 'noopener');
-      if (!win) window.location.href = url;
+      if (!win) {
+        const a = document.createElement('a');
+        a.href = url; a.target = '_blank'; a.rel = 'noopener';
+        document.body.appendChild(a); a.click(); a.remove();
+      }
     }, 4100);
   }
   el.classList.remove('jelly-clicked');
@@ -327,9 +331,9 @@ document.addEventListener('click', e => {
   for (let i = 0; i < 13; i++) {
     const n = 1 + Math.floor(Math.random() * 7);
     const nearClick = i < 4;
-    const w = nearClick ? 300 + Math.random() * 280 : 190 + Math.random() * 300;
-    const x = nearClick ? e.clientX - w / 2 + (Math.random() - .5) * vw * .6 : Math.random() * vw - w * .3;
-    const y = nearClick ? e.clientY - w / 2 + (Math.random() - .5) * vh * .6 : Math.random() * vh - w * .3;
+    const w = Math.min(vw * .82, nearClick ? 260 + Math.random() * 220 : 170 + Math.random() * 240);
+    const x = Math.max(6, Math.min(vw - w - 6, nearClick ? e.clientX - w / 2 + (Math.random() - .5) * vw * .5 : Math.random() * (vw - w)));
+    const y = Math.max(6, Math.min(vh - w * .85 - 6, nearClick ? e.clientY - w / 2 + (Math.random() - .5) * vh * .5 : Math.random() * Math.max(40, vh - w * .85)));
     const flip = Math.random() > .5 ? -1 : 1;
     html += `<img class="jam-photo" src="/assets/jam-real-${n}.webp" alt="" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${w.toFixed(0)}px;--rot:${((Math.random() * 36 - 18) * flip).toFixed(0)}deg;--slide:${(90 + Math.random() * 170).toFixed(0)}px;animation-delay:${(Math.random() * .3).toFixed(2)}s">`;
   }
