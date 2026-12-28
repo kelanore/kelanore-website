@@ -53,3 +53,10 @@ main,footer{position:relative;z-index:2}
 .hero-copy h1{font-family:"Bodoni Moda",Didot,"Playfair Display",Georgia,serif;font-weight:900;letter-spacing:-.035em;color:#050505;text-shadow:3px 3px 0 rgba(198,138,61,.20)}
 h2{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:800;color:#17100a}
 @media(max-width:900px){.brand{font-size:1.45rem}}
+
+/* Kela correction: handwritten brown at top; pleasing black ALL CAPS hero name */
+.brand{font-family:Caveat,"Brush Script MT",cursive;font-size:2.7rem;font-weight:700;letter-spacing:0;color:#6b3410;text-shadow:2px 2px 0 rgba(232,106,23,.18);text-transform:none}
+.brand::after{display:none}
+.hero-copy h1{font-family:Italiana,"Cinzel",Didot,Georgia,serif;font-weight:400;letter-spacing:.075em;text-transform:uppercase;color:#050505;text-shadow:2px 2px 0 rgba(198,138,61,.18)}
+h2{font-family:Italiana,"Cinzel",Georgia,serif;letter-spacing:.035em}
+@media(max-width:900px){.brand{font-size:2.2rem}.hero-copy h1{letter-spacing:.045em}}
