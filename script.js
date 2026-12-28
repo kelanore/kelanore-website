@@ -34,3 +34,22 @@ async function loadContent() {
 }
 document.querySelector('#year').textContent = new Date().getFullYear();
 loadContent();
+
+// Desktop mouse movement: drag the tab bar sideways and drag the Kelanore' signature name.
+const tabBar = document.querySelector('nav');
+if (tabBar) {
+  let down=false,startX=0,startScroll=0,moved=false;
+  tabBar.addEventListener('pointerdown',e=>{down=true;moved=false;startX=e.clientX;startScroll=tabBar.scrollLeft;tabBar.setPointerCapture(e.pointerId)});
+  tabBar.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-startX;if(Math.abs(dx)>4)moved=true;tabBar.scrollLeft=startScroll-dx});
+  tabBar.addEventListener('pointerup',()=>{down=false});
+  tabBar.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}},true);
+}
+const brand = document.querySelector('.draggable-brand');
+if (brand) {
+  let dragging=false,offsetX=0,offsetY=0,movedBrand=false;
+  brand.addEventListener('pointerdown',e=>{dragging=true;movedBrand=false;const r=brand.getBoundingClientRect();offsetX=e.clientX-r.left;offsetY=e.clientY-r.top;brand.setPointerCapture(e.pointerId)});
+  brand.addEventListener('pointermove',e=>{if(!dragging)return;movedBrand=true;brand.style.transform=`translate(${e.clientX-offsetX-brand.offsetLeft}px, ${e.clientY-offsetY-brand.offsetTop}px) rotate(-2deg)`});
+  brand.addEventListener('pointerup',()=>{dragging=false});
+  brand.addEventListener('click',e=>{if(movedBrand){e.preventDefault();movedBrand=false}});
+  brand.addEventListener('dblclick',e=>{e.preventDefault();brand.style.transform=''});
+}
