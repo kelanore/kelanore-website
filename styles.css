@@ -403,3 +403,12 @@ h2{font-family:Italiana,"Cinzel",Georgia,serif;letter-spacing:.035em}
 .player-playlist button.active{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 3px 0 0 #fff}
 .player-foot{margin-top:16px;font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,247,237,.55)}
 @media(max-width:640px){.player-shell{padding:20px 18px 16px;border-radius:16px}}
+
+/* Visible transparent tan marble throughout the whole page */
+body{background:#f3dfc2}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:url('/assets/marble-tan.webp') center/cover no-repeat;
+  opacity:.62}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,243,223,.38),rgba(243,223,194,.18) 45%,rgba(255,243,223,.42))}
+main,section,header,footer{background:transparent}
