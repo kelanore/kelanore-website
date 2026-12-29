@@ -59,8 +59,8 @@ button,a.btn{font:inherit;font-weight:800;border-radius:999px;padding:15px 30px;
 <div class="pic-modal" id="picModal" hidden role="dialog" aria-modal="true" aria-label="Quote picture preview">
 <div class="pic-box">
 <div class="pic-actions" style="margin:0 0 14px">
-<button id="usePhoto" type="button" style="background:#fff7ed;color:#17110d;border:2px solid #fff7ed">Live camera</button>
-<button id="useTransparent" type="button" style="background:transparent;color:#fff7ed;border:2px solid rgba(255,247,237,.7)">Transparent overlay</button><button id="useMarble" type="button" style="background:transparent;color:#fff7ed;border:2px solid rgba(255,247,237,.7)">Marble background</button>
+
+<button id="useMarble" type="button" style="background:transparent;color:#fff7ed;border:2px solid rgba(255,247,237,.7)">Marble background</button>
 <button id="sizeToggle" type="button" style="background:transparent;color:#fff7ed;border:2px solid rgba(255,247,237,.7)">Size: Post</button>
 </div>
 <input id="photoInput" type="file" accept="image/*" hidden>
@@ -165,7 +165,6 @@ document.getElementById('photoInput').addEventListener('change',e=>{
   img.src=URL.createObjectURL(f);
 });
 document.getElementById('useMarble').addEventListener('click',async()=>{userPhoto=null;transparentOverlay=false; await drawPicture();});
-document.getElementById('useTransparent').addEventListener('click',async()=>{transparentOverlay=true;storySize=true;document.getElementById('sizeToggle').textContent='Size: Story'; await drawPicture();});
 document.getElementById('sizeToggle').addEventListener('click',async e=>{
   storySize=!storySize; e.target.textContent='Size: '+(storySize?'Story':'Post'); await drawPicture();
 });
