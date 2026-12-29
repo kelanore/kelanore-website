@@ -40,10 +40,26 @@ button,a.btn{font:inherit;font-weight:800;border-radius:999px;padding:15px 30px;
 <div class="actions"><button id="newQuote" type="button">New quote</button><button id="copyQuote" type="button">Copy quote</button><button id="makePicture" type="button">Make picture</button></div>
 <p class="note">Short quotes are credited to the artists who said or sang them. Gathered with love by Kelanore' — smooth R&amp;B, intimate, sensual, and soul-deep.</p>
 <a class="back" href="/">&larr; Back to kelanore.com</a>
-</main><div class="pic-modal" id="picModal" hidden role="dialog" aria-modal="true" aria-label="Quote picture preview">
+</main><div class="pic-modal" id="camModal" hidden role="dialog" aria-modal="true" aria-label="Live camera with quote overlay">
+<div class="pic-box">
+<div style="position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:9/16;max-height:72dvh;margin:0 auto">
+<video id="camVideo" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover"></video>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:70px 22px 26px;background:linear-gradient(transparent,rgba(10,5,2,.78));color:#fff;text-align:center">
+<p id="camQuote" style="margin:0;font:600 1.35rem/1.35 Archivo,Helvetica,Arial,sans-serif;text-shadow:0 2px 14px rgba(0,0,0,.65)"></p>
+<p id="camAuthor" style="margin:10px 0 0;font:800 .72rem Archivo,Helvetica,Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#e9d5ff"></p>
+<p style="margin:12px 0 0;font:700 .8rem Archivo,Helvetica,Arial,sans-serif;color:rgba(255,247,237,.92)">kelanore.com</p>
+</div></div>
+<div class="pic-actions">
+<button id="snapPhoto" type="button" style="background:#fff7ed;color:#17110d;border:2px solid #fff7ed">Take picture</button>
+<button id="flipCam" type="button" style="background:transparent;color:#fff7ed;border:2px solid rgba(255,247,237,.7)">Flip camera</button>
+<button id="closeCam" type="button">Close</button>
+</div>
+<p style="color:rgba(255,247,237,.75);font-size:.85rem">Quote stays over your live camera. Snap it, then share straight to Snapchat, Instagram, or Facebook story.</p>
+</div></div>
+<div class="pic-modal" id="picModal" hidden role="dialog" aria-modal="true" aria-label="Quote picture preview">
 <div class="pic-box">
 <div class="pic-actions" style="margin:0 0 14px">
-<button id="usePhoto" type="button" style="background:#fff7ed;color:#17110d;border:2px solid #fff7ed">Use my photo</button>
+<button id="usePhoto" type="button" style="background:#fff7ed;color:#17110d;border:2px solid #fff7ed">Live camera</button>
 <button id="useMarble" type="button" style="background:transparent;color:#fff7ed;border:2px solid rgba(255,247,237,.7)">Marble background</button>
 <button id="sizeToggle" type="button" style="background:transparent;color:#fff7ed;border:2px solid rgba(255,247,237,.7)">Size: Post</button>
 </div>
@@ -128,7 +144,6 @@ async function makePicture(){
   document.getElementById('picModal').hidden=false;
   await drawPicture();
 }
-document.getElementById('usePhoto').addEventListener('click',()=>document.getElementById('photoInput').click());
 document.getElementById('photoInput').addEventListener('change',e=>{
   const f=e.target.files[0]; if(!f) return;
   const img=new Image();
