@@ -41,7 +41,14 @@ button,a.btn{font:inherit;font-weight:800;border-radius:999px;padding:15px 30px;
 <p class="note">Short quotes are credited to the artists who said or sang them. Gathered with love by Kelanore' — smooth R&amp;B, intimate, sensual, and soul-deep.</p>
 <a class="back" href="/">&larr; Back to kelanore.com</a>
 </main><div class="pic-modal" id="picModal" hidden role="dialog" aria-modal="true" aria-label="Quote picture preview">
-<div class="pic-box"><img id="picPreview" alt="Your quote picture for Instagram, Snapchat, or Facebook">
+<div class="pic-box">
+<div class="pic-actions" style="margin:0 0 14px">
+<button id="usePhoto" type="button" style="background:#fff7ed;color:#17110d;border:2px solid #fff7ed">Use my photo</button>
+<button id="useMarble" type="button" style="background:transparent;color:#fff7ed;border:2px solid rgba(255,247,237,.7)">Marble background</button>
+<button id="sizeToggle" type="button" style="background:transparent;color:#fff7ed;border:2px solid rgba(255,247,237,.7)">Size: Post</button>
+</div>
+<input id="photoInput" type="file" accept="image/*" hidden>
+<img id="picPreview" alt="Your quote picture for Instagram, Snapchat, or Facebook">
 <div class="pic-actions"><button id="sharePic" type="button">Share picture</button><a id="downloadPic" download="kelanore-quote.png">Download</a><button id="closePic" type="button">Close</button></div>
 <p style="color:rgba(255,247,237,.75);font-size:.85rem">Sized for Instagram, Snapchat, and Facebook.</p></div></div>
 <script>
@@ -63,39 +70,75 @@ document.getElementById('copyQuote').addEventListener('click',async e=>{
   setTimeout(()=>e.target.textContent='Copy quote',1600);
 });
 show();
-let picBlob=null;
-async function makePicture(){
+let picBlob=null, userPhoto=null, storySize=false;
+async function drawPicture(){
   const item=QUOTES[order[pos]];
-  const c=document.createElement('canvas'); c.width=1080; c.height=1350;
+  const W=1080, H=storySize?1920:1350;
+  const c=document.createElement('canvas'); c.width=W; c.height=H;
   const x=c.getContext('2d');
-  const img=new Image();
-  await new Promise(res=>{img.onload=res; img.onerror=res; img.src='/assets/marble-tan.webp';});
-  if(img.width) x.drawImage(img,0,0,1080,1350);
-  x.fillStyle='rgba(255,243,223,.78)'; x.fillRect(0,0,1080,1350);
-  x.fillStyle='rgba(255,250,240,.88)';
-  const r=44; x.beginPath(); x.roundRect(70,190,940,900,r); x.fill();
-  x.strokeStyle='rgba(87,31,2,.25)'; x.lineWidth=3; x.stroke();
-  x.textAlign='center';
-  x.fillStyle='#6b3410'; x.font='700 64px Caveat, cursive';
-  x.fillText("Kelanore'",540,150);
-  x.fillStyle='#241207'; x.font='600 62px Archivo, Helvetica, Arial, sans-serif';
-  const words=('\u201C'+item.q+'\u201D').split(' '); const lines=[]; let line='';
-  for(const w of words){ const t=line?line+' '+w:w; if(x.measureText(t).width>820&&line){lines.push(line);line=w;} else line=t; }
-  if(line) lines.push(line);
-  const lh=82, startY=640-((lines.length-1)*lh)/2;
-  lines.forEach((l,i)=>x.fillText(l,540,startY+i*lh));
-  x.fillStyle='#9333ea'; x.font='800 34px Archivo, Helvetica, Arial, sans-serif';
-  x.fillText(('— '+item.a).toUpperCase(),540,startY+lines.length*lh+56);
-  x.fillStyle='#571f02'; x.font='700 32px Archivo, Helvetica, Arial, sans-serif';
-  x.fillText('INSPIRATIONAL QUOTES FOR YA SOUL',540,1190);
-  x.fillStyle='#8a5a33'; x.font='600 30px Archivo, Helvetica, Arial, sans-serif';
-  x.fillText('kelanore.com',540,1245);
+  if(userPhoto){
+    const scale=Math.max(W/userPhoto.width,H/userPhoto.height);
+    const dw=userPhoto.width*scale, dh=userPhoto.height*scale;
+    x.drawImage(userPhoto,(W-dw)/2,(H-dh)/2,dw,dh);
+    const g=x.createLinearGradient(0,H*0.35,0,H);
+    g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(10,5,2,.78)');
+    x.fillStyle=g; x.fillRect(0,0,W,H);
+    x.textAlign='center'; x.shadowColor='rgba(0,0,0,.65)'; x.shadowBlur=18; x.shadowOffsetY=4;
+    x.fillStyle='#ffffff'; x.font='600 64px Archivo, Helvetica, Arial, sans-serif';
+    const words=('\u201C'+item.q+'\u201D').split(' '); const lines=[]; let line='';
+    for(const w of words){ const t=line?line+' '+w:w; if(x.measureText(t).width>880&&line){lines.push(line);line=w;} else line=t; }
+    if(line) lines.push(line);
+    const lh=84, baseY=H-300-(lines.length-1)*lh;
+    lines.forEach((l,i)=>x.fillText(l,540,baseY+i*lh));
+    x.fillStyle='#e9d5ff'; x.font='800 36px Archivo, Helvetica, Arial, sans-serif';
+    x.fillText(('— '+item.a).toUpperCase(),540,baseY+lines.length*lh+30);
+    x.fillStyle='rgba(255,247,237,.92)'; x.font='700 32px Archivo, Helvetica, Arial, sans-serif';
+    x.fillText('kelanore.com',540,H-70);
+    x.shadowBlur=0; x.shadowOffsetY=0;
+  }else{
+    const img=new Image();
+    await new Promise(res=>{img.onload=res; img.onerror=res; img.src='/assets/marble-tan.webp';});
+    if(img.width){const sc=Math.max(W/img.width,H/img.height);x.drawImage(img,(W-img.width*sc)/2,(H-img.height*sc)/2,img.width*sc,img.height*sc);}
+    x.fillStyle='rgba(255,243,223,.78)'; x.fillRect(0,0,W,H);
+    x.fillStyle='rgba(255,250,240,.88)';
+    x.beginPath(); x.roundRect(70,H/2-450,940,900,44); x.fill();
+    x.strokeStyle='rgba(87,31,2,.25)'; x.lineWidth=3; x.stroke();
+    x.textAlign='center';
+    x.fillStyle='#6b3410'; x.font='700 64px Caveat, cursive';
+    x.fillText("Kelanore'",540,H/2-540);
+    x.fillStyle='#241207'; x.font='600 62px Archivo, Helvetica, Arial, sans-serif';
+    const words=('\u201C'+item.q+'\u201D').split(' '); const lines=[]; let line='';
+    for(const w of words){ const t=line?line+' '+w:w; if(x.measureText(t).width>820&&line){lines.push(line);line=w;} else line=t; }
+    if(line) lines.push(line);
+    const lh=82, startY=H/2-40-((lines.length-1)*lh)/2;
+    lines.forEach((l,i)=>x.fillText(l,540,startY+i*lh));
+    x.fillStyle='#9333ea'; x.font='800 34px Archivo, Helvetica, Arial, sans-serif';
+    x.fillText(('— '+item.a).toUpperCase(),540,startY+lines.length*lh+56);
+    x.fillStyle='#571f02'; x.font='700 32px Archivo, Helvetica, Arial, sans-serif';
+    x.fillText('INSPIRATIONAL QUOTES FOR YA SOUL',540,H-160);
+    x.fillStyle='#8a5a33'; x.font='600 30px Archivo, Helvetica, Arial, sans-serif';
+    x.fillText('kelanore.com',540,H-105);
+  }
   picBlob=await new Promise(res=>c.toBlob(res,'image/png'));
   const url=URL.createObjectURL(picBlob);
   document.getElementById('picPreview').src=url;
   document.getElementById('downloadPic').href=url;
-  document.getElementById('picModal').hidden=false;
 }
+async function makePicture(){
+  document.getElementById('picModal').hidden=false;
+  await drawPicture();
+}
+document.getElementById('usePhoto').addEventListener('click',()=>document.getElementById('photoInput').click());
+document.getElementById('photoInput').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const img=new Image();
+  img.onload=async()=>{userPhoto=img; await drawPicture();};
+  img.src=URL.createObjectURL(f);
+});
+document.getElementById('useMarble').addEventListener('click',async()=>{userPhoto=null; await drawPicture();});
+document.getElementById('sizeToggle').addEventListener('click',async e=>{
+  storySize=!storySize; e.target.textContent='Size: '+(storySize?'Story':'Post'); await drawPicture();
+});
 document.getElementById('makePicture').addEventListener('click',makePicture);
 document.getElementById('closePic').addEventListener('click',()=>document.getElementById('picModal').hidden=true);
 document.getElementById('picModal').addEventListener('click',e=>{if(e.target.id==='picModal')e.target.hidden=true;});
