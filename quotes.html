@@ -21,8 +21,8 @@ padding:clamp(30px,6vw,54px);box-shadow:0 28px 70px rgba(73,35,5,.22);min-height
 button,a.btn{font:inherit;font-weight:800;border-radius:999px;padding:15px 30px;cursor:pointer;text-decoration:none}
 #newQuote{background:#17110d;color:#fff7ed;border:2px solid #17110d;font-size:1.05rem}
 #copyQuote,#makePicture{background:transparent;color:#571f02;border:2px solid rgba(87,31,2,.55)}
-.pic-modal{position:fixed;inset:0;z-index:50;background:rgba(20,10,5,.82);display:grid;place-items:center;padding:18px}
-.pic-modal[hidden]{display:none}.pic-box{max-width:420px;width:100%;text-align:center}
+.pic-modal{position:fixed;inset:0;z-index:50;background:rgba(20,10,5,.82);display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 18px 40px}
+.pic-modal[hidden]{display:none}.pic-box{max-width:420px;width:100%;text-align:center;margin:0 auto}
 .pic-box img{width:100%;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .pic-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .pic-actions button,.pic-actions a{font:inherit;font-weight:800;border-radius:999px;padding:13px 24px;cursor:pointer;text-decoration:none}
