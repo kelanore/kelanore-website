@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspirational Quotes for Ya Soul | Kelanore'</title>
+<meta name="description" content="Inspirational quotes for ya soul: 77 uplifting words from African American R&B, soul, and rap artists, gathered by Kelanore' for anyone with writer's block or feeling lonely with no support.">
+<link rel="canonical" href="https://kelanore.com/quotes.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Caveat:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Archivo,Helvetica,Arial,sans-serif;color:#2b1608;min-height:100dvh;
+background:linear-gradient(180deg,rgba(255,243,223,.72),rgba(243,223,194,.55)),url('/assets/marble-tan.webp') center/cover fixed #f3dfc2}
+.wrap{max-width:820px;margin:0 auto;padding:34px 20px 60px;text-align:center}
+.brand{font-family:Caveat,cursive;font-size:2.4rem;color:#6b3410;text-decoration:none}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.02;margin:18px 0 12px;color:#17110d}
+.intro{font-size:1.08rem;line-height:1.65;max-width:620px;margin:0 auto;color:#571f02}
+.card{margin:34px auto 0;background:rgba(255,250,240,.88);border:1px solid rgba(87,31,2,.22);border-radius:26px;
+padding:clamp(30px,6vw,54px);box-shadow:0 28px 70px rgba(73,35,5,.22);min-height:300px;display:grid;place-content:center}
+.quote{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(1.7rem,5vw,2.8rem);line-height:1.25;margin:0;color:#241207}
+.author{margin:22px 0 0;font-size:.8rem;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:#9333ea}
+.count{margin-top:14px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a5a33}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+button,a.btn{font:inherit;font-weight:800;border-radius:999px;padding:15px 30px;cursor:pointer;text-decoration:none}
+#newQuote{background:#17110d;color:#fff7ed;border:2px solid #17110d;font-size:1.05rem}
+#copyQuote{background:transparent;color:#571f02;border:2px solid rgba(87,31,2,.55)}
+.back{display:inline-block;margin-top:34px;color:#571f02;font-weight:800}
+.note{margin-top:26px;font-size:.92rem;line-height:1.6;color:#6b4630;max-width:560px;margin-left:auto;margin-right:auto}
+.fade{animation:fade .55s ease}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style></head><body><main class="wrap">
+<a class="brand" href="/">Kelanore'</a>
+<h1>Inspirational Quotes for Ya Soul</h1>
+<p class="intro">77 words of light from African American R&amp;B, soul, and rap artists — for the days the page stays blank, the room feels empty, or support feels far away. You are not as alone as it feels. Take one, breathe, and keep going.</p>
+<section class="card" aria-live="polite"><div id="quoteBox" class="fade">
+<p class="quote" id="quoteText"></p><p class="author" id="quoteAuthor"></p><p class="count" id="quoteCount"></p></div></section>
+<div class="actions"><button id="newQuote" type="button">New quote</button><button id="copyQuote" type="button">Copy quote</button></div>
+<p class="note">Short quotes are credited to the artists who said or sang them. Gathered with love by Kelanore' — smooth R&amp;B, intimate, sensual, and soul-deep.</p>
+<a class="back" href="/">&larr; Back to kelanore.com</a>
+</main><script>
+const QUOTES=[{"q": "Music is a world within itself, with a language we all understand.", "a": "Stevie Wonder"}, {"q": "You can't base your life on other people's expectations.", "a": "Stevie Wonder"}, {"q": "Just because a man lacks the use of his eyes doesn't mean he lacks vision.", "a": "Stevie Wonder"}, {"q": "R-E-S-P-E-C-T, find out what it means to me.", "a": "Aretha Franklin"}, {"q": "Music does a lot of things for a lot of people. It's transporting, for sure.", "a": "Aretha Franklin"}, {"q": "I sing to the realists; people who accept it like it is.", "a": "Aretha Franklin"}, {"q": "Great music is about emotion.", "a": "Marvin Gaye"}, {"q": "If you cannot find peace within yourself, you will never find it anywhere else.", "a": "Marvin Gaye"}, {"q": "Love is the message.", "a": "Marvin Gaye"}, {"q": "I believe the children are our future.", "a": "Whitney Houston"}, {"q": "I decided long ago never to walk in anyone's shadow.", "a": "Whitney Houston"}, {"q": "Learning to love yourself is the greatest love of all.", "a": "Whitney Houston"}, {"q": "I'm starting with the man in the mirror.", "a": "Michael Jackson"}, {"q": "In a world filled with hate, we must still dare to hope.", "a": "Michael Jackson"}, {"q": "Let us dream of tomorrow where we can truly love from the soul.", "a": "Michael Jackson"}, {"q": "A strong spirit transcends rules.", "a": "Prince"}, {"q": "Despite everything, no one can dictate who you are to other people.", "a": "Prince"}, {"q": "Music is healing. Music holds things together.", "a": "Prince"}, {"q": "Power is not given to you. You have to take it.", "a": "Beyoncé"}, {"q": "I don't like to gamble, but if there's one thing I'm willing to bet on, it's myself.", "a": "Beyoncé"}, {"q": "Your self-worth is determined by you.", "a": "Beyoncé"}, {"q": "We can't plan life. All we can do is be available for it.", "a": "Lauryn Hill"}, {"q": "Everything is everything.", "a": "Lauryn Hill"}, {"q": "Real love is hard to find.", "a": "Mary J. Blige"}, {"q": "I don't need a lot of things, I just need a little peace.", "a": "Mary J. Blige"}, {"q": "No more drama in my life.", "a": "Mary J. Blige"}, {"q": "You never know how strong you are until being strong is your only choice.", "a": "Alicia Keys"}, {"q": "Music is my way of being free.", "a": "Alicia Keys"}, {"q": "I'm a superwoman.", "a": "Alicia Keys"}, {"q": "Ordinary people do extraordinary things.", "a": "John Legend"}, {"q": "All of me loves all of you.", "a": "John Legend"}, {"q": "Keep your head up.", "a": "Tupac Shakur"}, {"q": "Reality is wrong. Dreams are for real.", "a": "Tupac Shakur"}, {"q": "For every dark night, there's a brighter day.", "a": "Tupac Shakur"}, {"q": "Stay far from timid, only make moves when your heart's in it.", "a": "The Notorious B.I.G."}, {"q": "Sky's the limit.", "a": "The Notorious B.I.G."}, {"q": "I know I can be what I wanna be.", "a": "Nas"}, {"q": "Life is what you make it.", "a": "Nas"}, {"q": "Remind yourself: nobody built like you, you design yourself.", "a": "Jay-Z"}, {"q": "I'm not afraid of dying, I'm afraid of not trying.", "a": "Jay-Z"}, {"q": "We gon' be alright.", "a": "Kendrick Lamar"}, {"q": "I got loyalty, got royalty inside my DNA.", "a": "Kendrick Lamar"}, {"q": "Let the light get in.", "a": "Common"}, {"q": "The light is in all of us.", "a": "Common"}, {"q": "Ladies first.", "a": "Queen Latifah"}, {"q": "When I get afraid, I stop and tell myself, it's okay to be afraid.", "a": "Queen Latifah"}, {"q": "Ain't nobody dope as me.", "a": "Missy Elliott"}, {"q": "Music should be your escape.", "a": "Missy Elliott"}, {"q": "You are the sunshine of my life.", "a": "Stevie Wonder"}, {"q": "A change is gonna come.", "a": "Sam Cooke"}, {"q": "Having a party.", "a": "Sam Cooke"}, {"q": "Try a little tenderness.", "a": "Otis Redding"}, {"q": "These arms of mine, they are lonely.", "a": "Otis Redding"}, {"q": "I feel good.", "a": "James Brown"}, {"q": "Get up offa that thing.", "a": "James Brown"}, {"q": "I'll tell you what freedom is to me: no fear.", "a": "Nina Simone"}, {"q": "An artist's duty is to reflect the times.", "a": "Nina Simone"}, {"q": "I never sing a song the same way twice.", "a": "Billie Holiday"}, {"q": "Sometimes it's worse to win a fight than to lose.", "a": "Billie Holiday"}, {"q": "It isn't where you came from, it's where you're going that counts.", "a": "Ella Fitzgerald"}, {"q": "The only thing better than singing is more singing.", "a": "Ella Fitzgerald"}, {"q": "You're never fully dressed without a smile.", "a": "Mahalia Jackson"}, {"q": "How I got over.", "a": "Mahalia Jackson"}, {"q": "Midnight train to Georgia.", "a": "Gladys Knight"}, {"q": "Ain't no mountain high enough.", "a": "Diana Ross"}, {"q": "I'm coming out.", "a": "Diana Ross"}, {"q": "Tracks of my tears.", "a": "Smokey Robinson"}, {"q": "Let's get it on.", "a": "Marvin Gaye"}, {"q": "Love and happiness.", "a": "Al Green"}, {"q": "Let's stay together.", "a": "Al Green"}, {"q": "Turn off the lights.", "a": "Teddy Pendergrass"}, {"q": "I'm every woman.", "a": "Chaka Khan"}, {"q": "Ain't nobody loves me better.", "a": "Chaka Khan"}, {"q": "New attitude.", "a": "Patti LaBelle"}, {"q": "On my own.", "a": "Patti LaBelle"}, {"q": "Sweet love.", "a": "Anita Baker"}, {"q": "Giving you the best that I got.", "a": "Anita Baker"}];
+let order=QUOTES.map((_,i)=>i).sort(()=>Math.random()-.5), pos=0;
+const box=document.getElementById('quoteBox');
+function show(){
+  const item=QUOTES[order[pos]];
+  document.getElementById('quoteText').textContent='\u201C'+item.q+'\u201D';
+  document.getElementById('quoteAuthor').textContent='— '+item.a;
+  document.getElementById('quoteCount').textContent='Quote '+(pos+1)+' of 77';
+  box.classList.remove('fade'); void box.offsetWidth; box.classList.add('fade');
+}
+document.getElementById('newQuote').addEventListener('click',()=>{pos=(pos+1)%QUOTES.length; if(pos===0) order.sort(()=>Math.random()-.5); show();});
+document.getElementById('copyQuote').addEventListener('click',async e=>{
+  const item=QUOTES[order[pos]];
+  try{await navigator.clipboard.writeText('\u201C'+item.q+'\u201D — '+item.a+' · via kelanore.com/quotes.html'); e.target.textContent='Copied';}
+  catch{e.target.textContent='Copy failed';}
+  setTimeout(()=>e.target.textContent='Copy quote',1600);
+});
+show();
+</script></body></html>

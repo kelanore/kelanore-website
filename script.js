@@ -604,3 +604,17 @@ document.addEventListener('click', e => {
 document.querySelector('.hero-doors')?.addEventListener('click', e => {
   if (window.matchMedia('(hover: none)').matches) e.currentTarget.classList.toggle('open');
 });
+
+// Double-click (or double-tap) Mom's quote behind the name opens the hidden quotes page.
+(function () {
+  const doors = document.querySelector('.hero-doors');
+  if (!doors) return;
+  doors.title = "Hover to open · double-click for Inspirational Quotes for Ya Soul";
+  doors.addEventListener('dblclick', () => { window.location.href = '/quotes.html'; });
+  let lastTap = 0;
+  doors.addEventListener('touchend', () => {
+    const now = Date.now();
+    if (now - lastTap < 380) window.location.href = '/quotes.html';
+    lastTap = now;
+  }, { passive: true });
+})();
