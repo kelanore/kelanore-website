@@ -60,13 +60,13 @@ button,a.btn{font:inherit;font-weight:800;border-radius:999px;padding:15px 30px;
 <div class="pic-box">
 <div class="pic-actions" style="margin:0 0 14px">
 <button id="usePhoto" type="button" style="background:#fff7ed;color:#17110d;border:2px solid #fff7ed">Live camera</button>
-<button id="useMarble" type="button" style="background:transparent;color:#fff7ed;border:2px solid rgba(255,247,237,.7)">Marble background</button>
+<button id="useTransparent" type="button" style="background:transparent;color:#fff7ed;border:2px solid rgba(255,247,237,.7)">Transparent overlay</button><button id="useMarble" type="button" style="background:transparent;color:#fff7ed;border:2px solid rgba(255,247,237,.7)">Marble background</button>
 <button id="sizeToggle" type="button" style="background:transparent;color:#fff7ed;border:2px solid rgba(255,247,237,.7)">Size: Post</button>
 </div>
 <input id="photoInput" type="file" accept="image/*" hidden>
 <img id="picPreview" alt="Your quote picture for Instagram, Snapchat, or Facebook">
 <div class="pic-actions"><button id="sharePic" type="button">Share overlay to story</button><a id="downloadPic" download="kelanore-quote.png">Download</a><button id="closePic" type="button">Close</button></div>
-<p style="color:rgba(255,247,237,.85);font-size:.9rem">Your overlay picture is already done. Tap <strong>Share overlay to story</strong> and choose Instagram, Snapchat, or Facebook.</p></div></div>
+<p style="color:rgba(255,247,237,.85);font-size:.9rem">Your overlay picture is already done. Tap <strong>Share overlay to story</strong> and choose Instagram, Snapchat, or Facebook. With <strong>Transparent overlay</strong>, share it into the app, then take or add your picture behind it as a sticker layer.</p></div></div>
 <script>
 const QUOTES=[{"q": "A change is gonna come.", "a": "Sam Cooke"}, {"q": "Faith and prayer are the vitamins of the soul.", "a": "Mahalia Jackson"}, {"q": "It isn't where you came from, it's where you're going that counts.", "a": "Ella Fitzgerald"}, {"q": "I'll tell you what freedom is to me: no fear.", "a": "Nina Simone"}, {"q": "R-E-S-P-E-C-T, find out what it means to me.", "a": "Aretha Franklin"}, {"q": "Love is the message.", "a": "Marvin Gaye"}, {"q": "Just because a man lacks the use of his eyes doesn't mean he lacks vision.", "a": "Stevie Wonder"}, {"q": "Learning to love yourself is the greatest love of all.", "a": "Whitney Houston"}, {"q": "I'm starting with the man in the mirror.", "a": "Michael Jackson"}, {"q": "A strong spirit transcends rules.", "a": "Prince"}, {"q": "Your goodness is running after me.", "a": "CeCe Winans"}, {"q": "Everything is everything.", "a": "Lauryn Hill"}, {"q": "No more drama in my life.", "a": "Mary J. Blige"}, {"q": "You never know how strong you are until being strong is your only choice.", "a": "Alicia Keys"}, {"q": "Ordinary people do extraordinary things.", "a": "John Legend"}, {"q": "For every dark night, there's a brighter day.", "a": "Tupac Shakur"}, {"q": "Sky's the limit.", "a": "The Notorious B.I.G."}, {"q": "I know I can be what I wanna be.", "a": "Nas"}, {"q": "Ascension, don't ever wonder.", "a": "Maxwell"}, {"q": "We gon' be alright.", "a": "Kendrick Lamar"}, {"q": "The light is in all of us.", "a": "Common"}, {"q": "When I get afraid, I stop and tell myself, it's okay to be afraid.", "a": "Queen Latifah"}, {"q": "Music should be your escape.", "a": "Missy Elliott"}, {"q": "Love is stronger than pride.", "a": "Sade"}, {"q": "Here and now, I promise to love faithfully.", "a": "Luther Vandross"}, {"q": "Keep on pushing.", "a": "Curtis Mayfield"}, {"q": "Love and happiness.", "a": "Al Green"}, {"q": "Life is a song worth singing.", "a": "Teddy Pendergrass"}, {"q": "I'm every woman.", "a": "Chaka Khan"}, {"q": "I got a new attitude.", "a": "Patti LaBelle"}, {"q": "Giving you the best that I got.", "a": "Anita Baker"}, {"q": "I'm coming out.", "a": "Diana Ross"}, {"q": "Someday we'll all be free.", "a": "Donny Hathaway"}, {"q": "Lean on me when you're not strong.", "a": "Bill Withers"}, {"q": "You can cage the singer but not the song.", "a": "Harry Belafonte"}, {"q": "What a wonderful world.", "a": "Louis Armstrong"}, {"q": "Music is my mistress.", "a": "Duke Ellington"}, {"q": "Do not fear mistakes. There are none.", "a": "Miles Davis"}, {"q": "My music is the spiritual expression of what I am.", "a": "John Coltrane"}, {"q": "A genius is the one most like himself.", "a": "Thelonious Monk"}, {"q": "The blues had a baby and they named it rock and roll.", "a": "Muddy Waters"}, {"q": "The beautiful thing about learning is that nobody can take it away from you.", "a": "B.B. King"}, {"q": "At last, my love has come along.", "a": "Etta James"}, {"q": "You're simply the best.", "a": "Tina Turner"}, {"q": "Music is a powerful thing.", "a": "Ray Charles"}, {"q": "I feel good.", "a": "James Brown"}, {"q": "Try a little tenderness.", "a": "Otis Redding"}, {"q": "Your love keeps lifting me higher and higher.", "a": "Jackie Wilson"}, {"q": "That's what friends are for.", "a": "Dionne Warwick"}, {"q": "Love makes things happen.", "a": "Babyface"}, {"q": "Almost doesn't count.", "a": "Brandy"}, {"q": "Breathe again.", "a": "Toni Braxton"}, {"q": "Don't go chasing waterfalls.", "a": "TLC"}, {"q": "I smile, even though I hurt see I smile.", "a": "Kirk Franklin"}, {"q": "Never would have made it without you.", "a": "Marvin Sapp"}, {"q": "Open my heart.", "a": "Yolanda Adams"}, {"q": "Take the shackles off my feet so I can dance.", "a": "Mary Mary"}, {"q": "No weapon formed against me shall prosper.", "a": "Fred Hammond"}, {"q": "Living my life like it's golden.", "a": "Jill Scott"}, {"q": "I am not my hair.", "a": "India.Arie"}, {"q": "Bag lady, you gon' hurt your back.", "a": "Erykah Badu"}, {"q": "How does it feel?", "a": "D'Angelo"}, {"q": "Love, so many people use your name in vain.", "a": "Musiq Soulchild"}, {"q": "Today was a good day.", "a": "Ice Cube"}, {"q": "Knowledge reigns supreme over nearly everyone.", "a": "KRS-One"}, {"q": "Paid in full.", "a": "Rakim"}, {"q": "Mama said knock you out.", "a": "LL Cool J"}, {"q": "It's like that, and that's the way it is.", "a": "Run-DMC"}, {"q": "Started from the bottom, now we're here.", "a": "Drake"}, {"q": "This is my moment, I waited all my life.", "a": "Nicki Minaj"}, {"q": "Love yours.", "a": "J. Cole"}, {"q": "Good days in my mind.", "a": "SZA"}, {"q": "Focus on me.", "a": "H.E.R."}, {"q": "When the praises go up, the blessings come down.", "a": "Chance the Rapper"}, {"q": "Adorn you.", "a": "Miguel"}, {"q": "Pick up your feelings.", "a": "Jazmine Sullivan"}, {"q": "Spotlight, please don't hit me with the lights.", "a": "Jennifer Hudson"}];
 let order=QUOTES.map((_,i)=>i).sort(()=>Math.random()-.5), pos=0;
@@ -86,13 +86,27 @@ document.getElementById('copyQuote').addEventListener('click',async e=>{
   setTimeout(()=>e.target.textContent='Copy quote',1600);
 });
 show();
-let picBlob=null, userPhoto=null, storySize=false;
+let picBlob=null, userPhoto=null, storySize=false, transparentOverlay=false;
 async function drawPicture(){
   const item=QUOTES[order[pos]];
   const W=1080, H=storySize?1920:1350;
   const c=document.createElement('canvas'); c.width=W; c.height=H;
   const x=c.getContext('2d');
-  if(userPhoto){
+  if(transparentOverlay){
+    x.clearRect(0,0,W,H);
+    x.textAlign='center'; x.shadowColor='rgba(0,0,0,.75)'; x.shadowBlur=20; x.shadowOffsetY=4;
+    x.fillStyle='#ffffff'; x.font='600 66px Archivo, Helvetica, Arial, sans-serif';
+    const words=('\u201C'+item.q+'\u201D').split(' '); const lines=[]; let line='';
+    for(const w of words){ const t=line?line+' '+w:w; if(x.measureText(t).width>880&&line){lines.push(line);line=w;} else line=t; }
+    if(line) lines.push(line);
+    const lh=86, baseY=H-320-(lines.length-1)*lh;
+    lines.forEach((l,i)=>x.fillText(l,540,baseY+i*lh));
+    x.fillStyle='#e9d5ff'; x.font='800 36px Archivo, Helvetica, Arial, sans-serif';
+    x.fillText(('— '+item.a).toUpperCase(),540,baseY+lines.length*lh+34);
+    x.fillStyle='rgba(255,247,237,.95)'; x.font='700 32px Archivo, Helvetica, Arial, sans-serif';
+    x.fillText('kelanore.com',540,H-76);
+    x.shadowBlur=0; x.shadowOffsetY=0;
+  }else if(userPhoto){
     const scale=Math.max(W/userPhoto.width,H/userPhoto.height);
     const dw=userPhoto.width*scale, dh=userPhoto.height*scale;
     x.drawImage(userPhoto,(W-dw)/2,(H-dh)/2,dw,dh);
@@ -150,7 +164,8 @@ document.getElementById('photoInput').addEventListener('change',e=>{
   img.onload=async()=>{userPhoto=img; await drawPicture();};
   img.src=URL.createObjectURL(f);
 });
-document.getElementById('useMarble').addEventListener('click',async()=>{userPhoto=null; await drawPicture();});
+document.getElementById('useMarble').addEventListener('click',async()=>{userPhoto=null;transparentOverlay=false; await drawPicture();});
+document.getElementById('useTransparent').addEventListener('click',async()=>{transparentOverlay=true;storySize=true;document.getElementById('sizeToggle').textContent='Size: Story'; await drawPicture();});
 document.getElementById('sizeToggle').addEventListener('click',async e=>{
   storySize=!storySize; e.target.textContent='Size: '+(storySize?'Story':'Post'); await drawPicture();
 });
